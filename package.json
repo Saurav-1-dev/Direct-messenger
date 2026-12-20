@@ -1,0 +1,10 @@
+{
+  "name": "direct-messenger",
+  "version": "11.0.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}
