@@ -6966,11 +6966,12 @@ Attendees: Operations, Support Lead, QA
       }
     }
     photoInput.addEventListener("change", async () => {
-      const files = photoInput.files;
-      photoInput.value = "";
-      if (!files || !files.length) return;
-      await sendImageFiles(files);
-    });
+  const files = Array.from(photoInput.files || []);
+  photoInput.value = "";
+  if (!files.length) return;
+  await sendImageFiles(files);
+});
+
 
     let lbPhotos = [];
     let lbIdx = 0;
