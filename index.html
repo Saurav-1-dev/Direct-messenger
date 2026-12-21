@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#050811" id="themeColorMeta" />
+  <meta name="theme-color" content="#0d1321" id="themeColorMeta" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style id="bootCriticalCss">html,body{background:#050811;color:#f1f5f9;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style id="bootCriticalCss">html,body{background:#0d1321;color:#f1f5f9;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}</style>
   <script>
     (function () {
       try {
-        if (localStorage.getItem("direct_ui_v14") !== "1") {
+        if (localStorage.getItem("direct_ui_v16") !== "1") {
           localStorage.setItem("direct_skin", "midnight");
           localStorage.setItem("direct_accent", "classic");
-          localStorage.setItem("direct_ui_v14", "1");
+          localStorage.setItem("direct_ui_v16", "1");
         }
         var skin = localStorage.getItem("direct_skin") || "midnight";
         var map = {
-          midnight: { theme: "dark", bg: "#050811", fg: "#f1f5f9" },
+          midnight: { theme: "dark", bg: "#0d1321", fg: "#f1f5f9" },
           obsidian: { theme: "dark", bg: "#000000", fg: "#f4f4f5" },
           espresso: { theme: "dark", bg: "#0f0b09", fg: "#f5ebe0" },
           alabaster: { theme: "light", bg: "#f5f6f8", fg: "#111827" }
@@ -4618,8 +4618,10 @@
       padding: 2px 0;
     }
 
-    /* Attach command grid */
+    /* Attach command grid (anchored above left + button) */
     #attachMenu {
+      left: 14px;
+      right: auto;
       border-radius: 18px;
       padding: 8px;
       gap: 5px;
@@ -5036,6 +5038,865 @@
         gap: 8px;
       }
     }
+
+    /* =========================================================
+       v16 MIDNIGHT — 1:1 MATCH TO UI CONCEPTS PREVIEW
+       Sampled palette: #0c101b / #0d1321 / #131d36 canvas,
+       #12192b cards, #161e31 incoming, #3a6ef6 cobalt outgoing,
+       #30d5c7 teal status dot, #08080a photo preview.
+       ========================================================= */
+    :root {
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-skin="midnight"] {
+      --bg: #0c101b;
+      --bg-canvas:
+        radial-gradient(ellipse 85% 42% at 50% 0%, #151e38 0%, #0e1425 46%, #0c101b 100%);
+      --bg-secondary: #12192b;
+      --bg-elevated: rgba(16, 23, 41, 0.94);
+      --bg-card-grad: linear-gradient(180deg, rgba(18, 25, 43, 0.88) 0%, rgba(13, 19, 33, 0.94) 100%);
+      --glass-chrome: rgba(16, 23, 41, 0.82);
+      --glass-card: rgba(18, 25, 43, 0.78);
+      --glass-input: rgba(17, 24, 40, 0.86);
+      --glass-blur: blur(22px) saturate(135%);
+      --glass-blur-heavy: blur(30px) saturate(145%);
+      --text: #f3f6fc;
+      --text-muted: #8b95ab;
+      --text-dim: #64708a;
+      --border: rgba(148, 163, 184, 0.13);
+      --border-strong: rgba(148, 163, 184, 0.20);
+      --bubble-in: #161e31;
+      --bubble-in-text: #f1f5f9;
+      --bubble-in-border: rgba(148, 163, 184, 0.16);
+      --bubble-out: #3a6ef6;
+      --bubble-out-text: #ffffff;
+      --bubble-out-border: transparent;
+      --btn-primary-bg: #4769ef;
+      --btn-primary-fg: #ffffff;
+      --btn-primary-border: transparent;
+      --accent: #4769ef;
+      --accent-solid: #376ffa;
+      --accent-soft: rgba(71, 105, 239, 0.16);
+      --success: #30d5c7;
+      --avatar-bg: #18264b;
+      --avatar-fg: #dbe6ff;
+      --google-bg: rgba(18, 25, 43, 0.82);
+      --google-fg: #f3f6fc;
+      --google-border: rgba(148, 163, 184, 0.22);
+    }
+
+    /* ---- SIGN IN SCREEN (24058.jpg — Full-bleed, NO outer card box) ---- */
+    #joinScreen {
+      background: var(--bg-canvas) !important;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(48px, calc(env(safe-area-inset-top) + 34px)) 24px max(32px, calc(env(safe-area-inset-bottom) + 24px));
+    }
+    #joinScreen::before { display: none !important; }
+    .join-card {
+      width: 100%;
+      max-width: 400px;
+      margin: auto 0;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      text-align: center;
+    }
+    .join-head { margin-bottom: 42px; }
+    .join-card h1 {
+      font-size: 31px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .join-card p.sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+      font-weight: 400;
+    }
+    .auth-gate { gap: 14px; margin: 0; }
+    #authError:empty, #joinError:empty { display: none; margin: 0; min-height: 0; }
+    .btn-google {
+      height: 54px;
+      border-radius: 16px;
+      background: var(--google-bg) !important;
+      color: var(--google-fg) !important;
+      border: 1px solid var(--google-border) !important;
+      box-shadow: none !important;
+      font-size: 14.5px;
+      font-weight: 500;
+      gap: 11px;
+    }
+    [data-skin="alabaster"] .btn-google {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    .auth-foot {
+      border-top: none !important;
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .auth-user-bar {
+      height: 54px;
+      border-radius: 16px;
+      padding: 0 14px;
+      margin-bottom: 0;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+    }
+    .auth-user-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .join-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 32px 0 26px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .join-divider::before,
+    .join-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .field { margin-bottom: 18px; }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .field-label-row label { margin-bottom: 0; }
+    .field-hint { font-size: 12px; color: var(--text-dim); }
+    .field input {
+      height: 54px;
+      border-radius: 16px;
+      padding: 0 16px;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+      font-size: 15px;
+    }
+    .field input.mono-input {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
+    }
+    /* 4 separate PIN boxes */
+    .pin-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pin-box-wrap {
+      position: relative;
+      height: 56px;
+    }
+    .pin-box-wrap input.pin-box {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      text-align: center;
+      border-radius: 16px;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+      color: transparent;
+      caret-color: var(--accent);
+      font-size: 20px !important;
+      outline: none;
+    }
+    .pin-box-wrap input.pin-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(71, 105, 239, 0.22);
+    }
+    .pin-box-dot {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text);
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+      transition: opacity 0.12s, transform 0.12s;
+    }
+    .pin-box-wrap.filled .pin-box-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .btn-primary,
+    [data-skin] .btn-primary {
+      height: 54px;
+      border-radius: 16px;
+      background: var(--btn-primary-bg) !important;
+      color: var(--btn-primary-fg) !important;
+      border: none !important;
+      box-shadow: 0 10px 28px rgba(58, 110, 246, 0.28) !important;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    [data-skin="obsidian"] .btn-primary,
+    [data-skin="espresso"] .btn-primary,
+    [data-skin="alabaster"] .btn-primary {
+      box-shadow: none !important;
+    }
+    .recent-rooms-wrap {
+      border-top: none !important;
+      padding-top: 0 !important;
+      margin-top: 26px;
+    }
+    .recent-rooms-wrap small {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .recent-chips { gap: 8px; }
+    .recent-chip-wrap {
+      height: 36px;
+      border-radius: 999px;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+    }
+    .recent-chip-wrap .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding: 0 8px 0 13px;
+      height: 100%;
+    }
+    .recent-chip-wrap.is-active .recent-chip {
+      color: var(--text);
+      padding-right: 6px;
+    }
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #30d5c7;
+      flex-shrink: 0;
+    }
+    .recent-chip-del { padding: 0 10px 0 2px; font-size: 15px; color: var(--text-dim); }
+
+    /* ---- CHAT SCREEN (24060.jpg) ---- */
+    header.topbar {
+      background: var(--glass-chrome) !important;
+      border-bottom: 1px solid var(--border);
+      min-height: calc(64px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 15px;
+      font-weight: 500;
+      background: var(--avatar-bg) !important;
+      color: var(--avatar-fg) !important;
+      border: 1px solid var(--border-strong);
+    }
+    .room-info { gap: 11px; }
+    .room-name { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+    .room-status-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .room-status-row .online-dot {
+      position: static !important;
+      width: 7px;
+      height: 7px;
+      border: none !important;
+      box-shadow: none !important;
+      background: #30d5c7;
+      flex-shrink: 0;
+    }
+    .room-status { font-size: 12.5px; color: var(--text-muted) !important; font-weight: 400 !important; }
+    .topbar-actions { gap: 6px; }
+    .topbar-actions .icon-btn {
+      width: 34px;
+      height: 34px;
+      color: #c7d1e4;
+    }
+    [data-skin="alabaster"] .topbar-actions .icon-btn { color: #334155; }
+    .topbar-actions .icon-btn svg { width: 20px; height: 20px; stroke-width: 1.5; }
+
+    /* Hide mobile bottom nav bar & incoming inline avatars for clean 24060.jpg look */
+    #mobileNav { display: none !important; }
+    .mobile-only-btn { display: none; }
+    @media (max-width: 820px) {
+      .mobile-only-btn { display: inline-flex; }
+    }
+    .msg-avatar { display: none !important; }
+    .msg-row { max-width: 82%; margin-top: 4px; }
+    .msg-sender { display: none; }
+    #messagesList { padding: 14px 14px 10px; gap: 6px; }
+
+    /* Crisp cobalt outgoing & navy glass incoming bubbles with inline stamps */
+    .bubble.text-bubble {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 4px 10px;
+      padding: 12px 15px 10px;
+      border-radius: 20px;
+      font-size: 15px;
+      line-height: 1.42;
+    }
+    .bubble-text { flex: 1 1 auto; text-align: left; }
+    .bubble-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      opacity: 0.82;
+      white-space: nowrap;
+      margin-bottom: 1px;
+      flex-shrink: 0;
+    }
+    .msg-row.in .bubble {
+      background: var(--bubble-in) !important;
+      color: var(--bubble-in-text) !important;
+      border: 1px solid var(--bubble-in-border) !important;
+      box-shadow: none !important;
+      border-bottom-left-radius: 6px !important;
+    }
+    .msg-row.in .bubble-stamp { color: var(--text-dim); opacity: 1; }
+    .msg-row.out .bubble {
+      background: var(--bubble-out) !important;
+      color: var(--bubble-out-text) !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-bottom-right-radius: 6px !important;
+    }
+    .msg-row.out .bubble-stamp { color: rgba(255, 255, 255, 0.82); }
+    .msg-tick.seen { color: #b8dcff; opacity: 1; }
+
+    /* Outgoing / incoming photo bubble */
+    .bubble.media-bubble {
+      position: relative;
+      padding: 5px !important;
+      border-radius: 20px !important;
+      max-width: 295px;
+      border: none !important;
+    }
+    .msg-row.out .bubble.media-bubble {
+      background: var(--bubble-out) !important;
+      border-bottom-right-radius: 6px !important;
+    }
+    .msg-row.in .bubble.media-bubble {
+      background: var(--bubble-in) !important;
+      border: 1px solid var(--bubble-in-border) !important;
+      border-bottom-left-radius: 6px !important;
+    }
+    .bubble.media-bubble img {
+      border-radius: 16px !important;
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+    }
+    .media-caption-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px 6px;
+    }
+    .media-caption {
+      padding: 0 !important;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .media-stamp-float {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(8, 11, 20, 0.62);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+
+    /* Voice note waveform bubble (24060.jpg) */
+    .bubble.voice-bubble {
+      padding: 12px 15px 10px !important;
+      min-width: 248px;
+      max-width: 300px;
+      border-radius: 20px !important;
+    }
+    .voice-player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .voice-play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #1b263c !important;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #f8fafc !important;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding-left: 2px;
+    }
+    .msg-row.out .voice-play-btn {
+      background: rgba(255, 255, 255, 0.20) !important;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .voice-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .voice-track {
+      position: relative;
+      height: 28px;
+      background: transparent !important;
+      border-radius: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .voice-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5px;
+      width: 100%;
+      height: 100%;
+    }
+    .vw-bar {
+      width: 2.5px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.45);
+      transition: background 0.1s;
+    }
+    .vw-bar.lit { background: #e2e8f0; }
+    .msg-row.out .vw-bar { background: rgba(255, 255, 255, 0.42); }
+    .msg-row.out .vw-bar.lit { background: #ffffff; }
+    .voice-progress { display: none; }
+    .voice-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .msg-row.out .voice-foot { color: rgba(255, 255, 255, 0.82); }
+    .voice-dur { min-width: 0; text-align: left; opacity: 1; }
+    .voice-time { display: inline-flex; align-items: center; gap: 3px; }
+
+    /* Composer (24060.jpg) */
+    .composer-wrap {
+      background: var(--glass-chrome) !important;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    }
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+    }
+    .composer:focus-within { box-shadow: none !important; }
+    .composer-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+      color: #c7d1e4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-skin="alabaster"] .composer-circle { color: #334155; }
+    .composer-pill {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      border-radius: 999px;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      padding: 2px 6px 2px 16px;
+      gap: 4px;
+    }
+    .composer-pill:focus-within { border-color: rgba(148, 163, 184, 0.34); }
+    #msgInput { font-size: 15px; padding: 8px 0; color: var(--text); }
+    #msgInput::placeholder { color: var(--text-dim); }
+    .composer-pill #photoBtn { color: var(--text-muted); width: 34px; height: 34px; }
+    .composer-pill #photoBtn svg { width: 20px; height: 20px; stroke-width: 1.55; }
+    .composer-primary {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-solid);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.1s;
+    }
+    [data-skin="obsidian"] .composer-primary { background: #f4f4f5; color: #09090b; }
+    .composer-primary:active { transform: scale(0.93); }
+    .composer-primary svg { width: 19px; height: 19px; }
+    .composer-primary.save-mode {
+      width: auto;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #scrollBottomBtn { bottom: 78px; }
+
+    /* ---- PHOTO PREVIEW (24062.jpg — Full-screen #08080a) ---- */
+    #photoPreviewModal.pp-fullscreen {
+      padding: 0 !important;
+      background: #08080a !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      align-items: stretch;
+      justify-content: stretch;
+      z-index: 260;
+    }
+    .pp-shell {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #08080a;
+      color: #f3f6fc;
+    }
+    .pp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: calc(56px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+    .pp-cancel-link {
+      font-size: 15px;
+      font-weight: 400;
+      color: #e2e8f0;
+      min-width: 60px;
+      text-align: left;
+    }
+    .pp-title { font-size: 15px; font-weight: 500; color: #f8fafc; }
+    .pp-topbar-spacer { min-width: 60px; }
+    .pp-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px 14px;
+      gap: 18px;
+    }
+    .pp-stage {
+      width: 100%;
+      max-width: 480px;
+      flex: 1;
+      min-height: 0;
+      max-height: none !important;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0f1117;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-bottom: 0 !important;
+    }
+    .pp-stage img {
+      width: 100%;
+      height: 100%;
+      max-height: none !important;
+      object-fit: contain;
+    }
+    .pp-meta-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #0f0f11;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #9ca3af;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pp-footer {
+      padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .pp-controls { margin-bottom: 0; gap: 8px; }
+    .pp-controls input {
+      height: 44px;
+      border-radius: 999px;
+      padding: 0 16px;
+      background: #12141a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 14.5px;
+    }
+    .pp-once-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #12141a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .pp-send-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-solid);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pp-send-circle:disabled { opacity: 0.65; }
+
+    /* ---- TOGETHER HUB (24064.jpg & 24066.jpg — Full-screen Midnight view) ---- */
+    #hubModal.hub-fullscreen {
+      padding: 0 !important;
+      background: var(--bg-canvas) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      align-items: stretch;
+      justify-content: stretch;
+      z-index: 120;
+    }
+    .hub-shell {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-canvas);
+      color: var(--text);
+      overflow: hidden;
+    }
+    @media (min-width: 821px) {
+      .hub-scroll-inner, .hub-scroll > * { max-width: 560px; margin-left: auto; margin-right: auto; width: 100%; }
+    }
+    .hub-topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: calc(68px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 16px 0 10px;
+      background: var(--glass-chrome);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .hub-back-btn { width: 38px; height: 38px; color: #c7d1e4; }
+    .hub-back-btn svg { width: 22px; height: 22px; }
+    .hub-title-wrap h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.025em; margin: 0; line-height: 1.15; }
+    .hub-room-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .hub-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      padding: 20px 18px calc(32px + env(safe-area-inset-bottom));
+    }
+    .hub-sub-nav { margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .hub-sub-back {
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 4px 0;
+    }
+    .tog-sec { margin-bottom: 24px; }
+    .tog-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+    .tog-sec-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--text-dim);
+    }
+    .tog-city-add {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tog-city-add input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      border-radius: 15px;
+      padding: 0 16px;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .tog-city-add input::placeholder { color: var(--text-dim); }
+    .tog-city-add-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--glass-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tog-weather-list { display: flex; flex-direction: column; gap: 12px; }
+    .w-row-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 18px 20px;
+      border-radius: 20px;
+      background: var(--glass-card);
+      border: 1px solid var(--border-strong);
+    }
+    .w-row-left { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .w-row-city { font-size: 16.5px; font-weight: 600; color: var(--text); letter-spacing: -0.015em; }
+    .w-row-desc { font-size: 13px; color: var(--text-muted); }
+    .w-row-hilo { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); margin-top: 3px; }
+    .w-row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .w-row-ico { display: inline-flex; color: #c7d1e4; }
+    .w-row-temp { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1; }
+    .w-row-del {
+      position: static !important;
+      width: 24px;
+      height: 24px;
+      font-size: 16px;
+      color: var(--text-dim);
+      margin-left: 2px;
+    }
+    .tog-note-card {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--glass-card);
+      border: 1px solid var(--border-strong);
+    }
+    .tog-note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+    #hubSharedNote {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: vertical;
+      min-height: 76px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    #hubSharedNote::placeholder { color: var(--text-dim); }
+    .tog-space-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tog-space-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--glass-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      min-height: 118px;
+    }
+    .tog-space-tile svg { color: #c7d1e4; margin-bottom: 22px; }
+    .tog-tile-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 3px; }
+    .tog-tile-sub { font-size: 12.5px; color: var(--text-muted); }
+    .tog-more-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tog-more-pills button {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--glass-input);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .tog-more-pills button:hover { color: var(--text); border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -5054,19 +5915,19 @@
   <!-- JOIN SCREEN -->
   <section id="joinScreen">
     <div class="join-card">
-      <div class="brand-eyebrow"><span class="brand-eyebrow-dot"></span>Private Space</div>
-      <div class="brand-logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-3.8-7.2L3.5 10 21 3z"/></svg></div>
-      <h1>Direct</h1>
-      <p class="sub">Quiet, private messaging for two.</p>
+      <div class="join-head">
+        <h1>Direct</h1>
+        <p class="sub">Private correspondence</p>
+      </div>
 
       <div id="authGate" class="auth-gate">
         <div id="authStatusText" class="auth-status-text">Checking session...</div>
         <button type="button" class="btn-google hidden" id="googleSignInBtn">
-          <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.18v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
           <span>Continue with Google</span>
         </button>
         <div class="error-msg" id="authError"></div>
-        <div class="auth-foot">Invite-only access · Verified Google accounts</div>
+        <div class="auth-foot">Restricted to 2 verified accounts</div>
       </div>
 
       <div id="authUserBar" class="auth-user-bar hidden">
@@ -5074,29 +5935,43 @@
           <div class="auth-user-avatar" id="authUserAvatar">G</div>
           <div class="auth-user-email" id="authUserEmail"></div>
         </div>
-        <button type="button" class="auth-signout-link" id="authSignOutBtn">Sign out</button>
+        <div class="auth-user-actions">
+          <button type="button" class="auth-signout-link" id="toggleNameBtn">Name</button>
+          <button type="button" class="auth-signout-link" id="authSignOutBtn">Sign out</button>
+        </div>
       </div>
 
-      <form id="joinForm" class="hidden">
-        <div class="field">
-          <label for="nameInput">Display Name</label>
-          <input id="nameInput" type="text" placeholder="Your name" maxlength="24" required autocomplete="off" />
+      <div class="join-divider" aria-hidden="true"><span>ROOM ACCESS</span></div>
+
+      <form id="joinForm">
+        <div class="field hidden" id="nameFieldWrap">
+          <label for="nameInput">Display name</label>
+          <input id="nameInput" type="text" placeholder="Your name" maxlength="24" autocomplete="off" />
         </div>
         <div class="field">
           <label for="roomInput">Room ID</label>
-          <input id="roomInput" type="text" placeholder="our-room" maxlength="40" required autocomplete="off" />
+          <input id="roomInput" class="mono-input" type="text" placeholder="our-loom" maxlength="40" required autocomplete="off" />
         </div>
         <div class="field">
-          <label for="pinInput">Passcode · Optional</label>
-          <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4-digit PIN" />
+          <div class="field-label-row">
+            <label for="pinBox0">4-digit PIN</label>
+            <span class="field-hint">Required</span>
+          </div>
+          <input id="pinInput" type="hidden" value="" />
+          <div class="pin-boxes" id="pinBoxes" aria-label="4-digit PIN">
+            <div class="pin-box-wrap"><input id="pinBox0" class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 1" /><span class="pin-box-dot"></span></div>
+            <div class="pin-box-wrap"><input id="pinBox1" class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 2" /><span class="pin-box-dot"></span></div>
+            <div class="pin-box-wrap"><input id="pinBox2" class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 3" /><span class="pin-box-dot"></span></div>
+            <div class="pin-box-wrap"><input id="pinBox3" class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 4" /><span class="pin-box-dot"></span></div>
+          </div>
         </div>
-        <label class="stay-signed-row">
-          <input type="checkbox" id="staySignedIn" checked />
-          <span>Stay signed in on this device</span>
-        </label>
+        <input type="checkbox" id="staySignedIn" checked class="hidden" />
         <button type="submit" class="btn-primary" id="joinBtn">Enter Room</button>
         <div class="error-msg" id="joinError"></div>
-      <div id="recentRoomsJoin" class="recent-rooms-wrap hidden"><small>Recent rooms</small><div class="recent-chips" id="recentChipsJoin"></div></div>
+        <div id="recentRoomsJoin" class="recent-rooms-wrap hidden">
+          <small>Recent</small>
+          <div class="recent-chips" id="recentChipsJoin"></div>
+        </div>
       </form>
     </div>
   </section>
@@ -5107,44 +5982,49 @@
       <div class="room-info" id="openInfoBtn" title="Room settings &amp; shared media">
         <div class="avatar-wrap">
           <div class="avatar" id="roomAvatar">D</div>
-          <span class="online-dot hidden" id="onlineDot"></span>
         </div>
         <div class="room-text">
           <div class="room-name" id="roomTitle">Room</div>
-          <div class="room-status" id="roomStatus">Connected</div>
+          <div class="room-status-row">
+            <span class="online-dot hidden" id="onlineDot"></span>
+            <div class="room-status" id="roomStatus">Connected</div>
+          </div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button class="icon-btn" id="callBtn" title="Voice / Video call" aria-label="Call">
+        <button class="icon-btn" id="callBtn" title="Voice call" aria-label="Voice call">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </button>
-        <button class="icon-btn" id="hubBtn" title="Together Hub" aria-label="Together Hub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        <button class="icon-btn" id="videoCallBtn" title="Video call" aria-label="Video call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l5-3v10l-5-3v-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="lockBtn" title="Lock screen" aria-label="Lock screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+        <button class="icon-btn" id="hubBtn" title="Together" aria-label="Together">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
         </button>
         <button class="icon-btn desktop-only" id="gamesBtn" title="Mini-games" aria-label="Games">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/></svg>
         </button>
-        <button class="icon-btn" id="decoyBtn" title="Quick disguise (Press Esc twice)" aria-label="Disguise screen">
+        <button class="icon-btn desktop-only" id="decoyBtn" title="Quick disguise (Press Esc twice)" aria-label="Disguise screen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
         </button>
-        <button class="icon-btn hide-xs" id="searchToggleBtn" title="Search messages" aria-label="Search">
+        <button class="icon-btn desktop-only" id="searchToggleBtn" title="Search messages" aria-label="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
         <button class="icon-btn desktop-only" id="toggleReelsDesktop" title="Toggle Reels panel" aria-label="Toggle Reels">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="12" y2="9"/><line x1="15" y1="3" x2="18" y2="9"/><polygon points="10 12.5 16 15.5 10 18.5 10 12.5" fill="currentColor" stroke="none"/></svg>
         </button>
-        <button class="icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+        <button class="icon-btn desktop-only" id="notifBtn" title="Notifications" aria-label="Notifications">
           <svg id="notifIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="notif-dot hidden" id="notifDot"></span>
         </button>
-        <button class="icon-btn hide-xs" id="lockBtn" title="Lock screen" aria-label="Lock screen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        </button>
-        <button class="icon-btn hide-xs" id="shareBtn" title="Install &amp; Share" aria-label="Share">
+        <button class="icon-btn desktop-only" id="shareBtn" title="Install &amp; Share" aria-label="Share">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
         </button>
-        <button class="icon-btn" id="infoIconBtn" title="Settings &amp; Info" aria-label="Settings">
+        <button class="icon-btn" id="infoIconBtn" title="Chat Details" aria-label="Chat Details">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         </button>
       </div>
@@ -5233,20 +6113,24 @@
           </div>
 
           <div class="composer" id="composerBar">
-            <button class="icon-btn" id="emojiBtn" title="Emoji" aria-label="Emoji">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <button class="composer-circle" id="attachBtn" title="More" aria-label="Attach"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <div class="composer-pill">
+              <button class="icon-btn desktop-only" id="emojiBtn" title="Emoji" aria-label="Emoji">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </button>
+              <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off"></textarea>
+              <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
+              <input id="fileInput" type="file" class="hidden" />
+              <button class="icon-btn" id="photoBtn" title="Send photo" aria-label="Send photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.4"/><polyline points="21 15.5 16 11 5 20"/></svg>
+              </button>
+            </div>
+            <button class="composer-primary" id="micBtn" title="Record voice note" aria-label="Record voice note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg>
             </button>
-            <textarea id="msgInput" rows="1" placeholder="Message..." autocomplete="off"></textarea>
-            <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
-            <input id="fileInput" type="file" class="hidden" />
-            <button class="icon-btn" id="attachBtn" title="More" aria-label="Attach"><svg class="ui-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-            <button class="icon-btn" id="photoBtn" title="Send photo" aria-label="Send photo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <button class="composer-primary hidden" id="sendBtn" aria-label="Send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
-            <button class="icon-btn" id="micBtn" title="Record voice note" aria-label="Record voice note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
-            </button>
-            <button class="send-btn heart" id="sendBtn" aria-label="Send"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
 
           <div id="recordBar" class="hidden">
@@ -5266,7 +6150,10 @@
       <aside id="reelsPane">
         <div class="reels-header">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <h2>Media</h2>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="icon-btn mobile-only-btn" id="reelsBackBtn" aria-label="Back to chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <h2>Media</h2>
+            </div>
             <div class="pane-mode-tabs">
               <button type="button" id="paneTabReels" class="active">Reels</button>
               <button type="button" id="paneTabMusic">Music</button>
@@ -5337,10 +6224,12 @@
     <div class="drawer-body">
       <div class="drawer-section">
         <div class="drawer-quick-grid">
-          <button type="button" class="drawer-quick-btn" id="dqSearch"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>Search</button>
-          <button type="button" class="drawer-quick-btn" id="dqLock"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Lock</button>
-          <button type="button" class="drawer-quick-btn" id="dqShare"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>Share</button>
-          <button type="button" class="drawer-quick-btn" id="dqGames"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/></svg></span>Games</button>
+          <button type="button" class="drawer-quick-btn" id="dqSearch"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>Search</button>
+          <button type="button" class="drawer-quick-btn" id="dqNotif"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>Alerts</button>
+          <button type="button" class="drawer-quick-btn" id="dqDecoy"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span>Disguise</button>
+          <button type="button" class="drawer-quick-btn" id="dqShare"><span class="ico"><svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>Share</button>
+          <button type="button" class="drawer-quick-btn hidden" id="dqLock"><span class="ico"></span>Lock</button>
+          <button type="button" class="drawer-quick-btn hidden" id="dqGames"><span class="ico"></span>Games</button>
         </div>
       </div>
 
@@ -6070,27 +6959,102 @@
   </section>
 
   
-  <!-- TOGETHER HUB SHEET -->
-  <div id="hubModal" class="modal-backdrop sheet-mode dock-desktop hidden">
-    <div class="modal-card" style="max-width:420px;padding:18px;">
-      <div class="sheet-handle"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="margin:0;">Together</h3>
-        <button class="icon-btn" id="closeHubBtn">✕</button>
-      </div>
-      <div class="hub-tabs" id="hubTabs">
-        <button type="button" data-htab="daily" class="active">Daily</button>
-        <button type="button" data-htab="swipe">Swipe</button>
-        <button type="button" data-htab="touch">Touch</button>
-        <button type="button" data-htab="ambient">Sound</button>
-        <button type="button" data-htab="memories">Timeline</button>
-        <button type="button" data-htab="calendar">Shifts</button>
-        <button type="button" data-htab="habits">Habits</button>
-        <button type="button" data-htab="split">Split</button>
-        <button type="button" data-htab="weather">Cities</button>
-      </div>
+  <!-- TOGETHER HUB (FULL-SCREEN MIDNIGHT VIEW) -->
+  <div id="hubModal" class="modal-backdrop hub-fullscreen hidden">
+    <div class="hub-shell">
+      <header class="hub-topbar">
+        <button type="button" class="icon-btn hub-back-btn" id="closeHubBtn" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="hub-title-wrap">
+          <h3 id="hubMainTitle">Together</h3>
+          <div class="hub-room-sub" id="hubRoomSub">our-loom</div>
+        </div>
+      </header>
 
-      <div id="htab-daily" class="htab-panel">
+      <div class="hub-scroll">
+        <div id="hubSubNav" class="hub-sub-nav hidden">
+          <button type="button" class="hub-sub-back" id="hubBackHomeBtn">← Together</button>
+          <div class="hub-tabs" id="hubTabs">
+            <button type="button" data-htab="daily">Daily</button>
+            <button type="button" data-htab="swipe">Swipe</button>
+            <button type="button" data-htab="touch">Touch</button>
+            <button type="button" data-htab="ambient">Sound</button>
+            <button type="button" data-htab="memories">Timeline</button>
+            <button type="button" data-htab="calendar">Shifts</button>
+            <button type="button" data-htab="habits">Habits</button>
+            <button type="button" data-htab="split">Split</button>
+          </div>
+        </div>
+
+        <div id="htab-home" class="htab-panel">
+          <div class="tog-sec">
+            <div class="tog-sec-head">
+              <span>WEATHER</span>
+              <span class="tog-sec-meta" id="hubCityCount">2 cities</span>
+            </div>
+            <div class="tog-city-add">
+              <input type="text" id="wSearchIn" placeholder="Add a city..." autocomplete="off" />
+              <button type="button" class="tog-city-add-btn" id="wSearchBtn" aria-label="Search city">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div id="wSearchResults" class="weather-results hidden"></div>
+            <div class="tog-weather-list" id="hubWeatherGrid"></div>
+          </div>
+
+          <div class="tog-sec">
+            <div class="tog-note-card">
+              <div class="tog-note-head">
+                <span>SHARED NOTE</span>
+                <span class="tog-sec-meta" id="hubNoteStatus">Synced</span>
+              </div>
+              <textarea id="hubSharedNote" rows="3" placeholder="Add a shared note, movie list, or weekend plan..."></textarea>
+            </div>
+          </div>
+
+          <div class="tog-sec">
+            <div class="tog-sec-head"><span>SPACE</span></div>
+            <div class="tog-space-grid">
+              <button type="button" class="tog-space-tile" id="spWatchBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+                <div class="tog-tile-title">Watch Together</div>
+                <div class="tog-tile-sub">Reels &amp; Shorts</div>
+              </button>
+              <button type="button" class="tog-space-tile" id="spCapsuleBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                <div class="tog-tile-title">Time Capsules</div>
+                <div class="tog-tile-sub" id="hubCapCount">0 sealed</div>
+              </button>
+              <button type="button" class="tog-space-tile" id="spGamesBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14"/><path d="M6 20l1-4h10l1 4"/><path d="M8 16l1-7h6l1 7"/><path d="M7 9V5h2v2h2V5h2v2h2V5h2v4H7z"/></svg>
+                <div class="tog-tile-title">Games</div>
+                <div class="tog-tile-sub">Chess</div>
+              </button>
+              <button type="button" class="tog-space-tile" id="spP2pBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <div class="tog-tile-title">P2P Drop</div>
+                <div class="tog-tile-sub">Direct transfer</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="tog-sec">
+            <div class="tog-sec-head"><span>MORE</span></div>
+            <div class="tog-more-pills" id="hubMorePills">
+              <button type="button" data-open-htab="daily">Daily Q</button>
+              <button type="button" data-open-htab="swipe">Swipe</button>
+              <button type="button" data-open-htab="touch">Touch Pad</button>
+              <button type="button" data-open-htab="ambient">Soundscape</button>
+              <button type="button" data-open-htab="memories">Timeline</button>
+              <button type="button" data-open-htab="calendar">Shifts</button>
+              <button type="button" data-open-htab="habits">Habits</button>
+              <button type="button" data-open-htab="split">Split</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="htab-daily" class="htab-panel hidden">
         <div class="hub-card">
           <div style="font-size:11px;color:var(--accent);font-weight:700;margin-bottom:4px;" id="dqDateLabel">TODAY'S QUESTION</div>
           <div class="daily-q-prompt" id="dqPromptText">Loading...</div>
@@ -6206,17 +7170,6 @@
         <div id="expList"></div>
       </div>
 
-      <div id="htab-weather" class="htab-panel hidden">
-        <div class="weather-grid" id="hubWeatherGrid"></div>
-        <div class="hub-card">
-          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;font-weight:600;">Add a city (tap × on a card to remove)</div>
-          <div class="weather-search-row">
-            <input type="text" id="wSearchIn" placeholder="Search city (e.g. Bhayandar, Pune)" autocomplete="off" />
-            <button type="button" class="btn-accent" id="wSearchBtn" style="width:auto;padding:8px 12px;font-size:12.5px;">Search</button>
-          </div>
-          <div id="wSearchResults" class="weather-results hidden"></div>
-        </div>
-        <div style="font-size:11px;color:var(--text-muted);text-align:center;">Live weather via Open-Meteo (free, no API key).</div>
       </div>
     </div>
   </div>
@@ -6312,24 +7265,31 @@ Attendees: Operations, Support Lead, QA
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
-  <!-- PHOTO PREVIEW MODAL -->
-  <div id="photoPreviewModal" class="modal-backdrop sheet-mode hidden">
-    <div class="modal-card">
-      <div class="sheet-handle"></div>
-      <h3 style="margin-bottom:8px;">Send Photo</h3>
-      <div class="pp-stage">
-        <img id="ppMainImg" src="" alt="Preview" />
-        <span id="ppCount" class="pp-count hidden"></span>
-        <button type="button" id="ppRemoveCur" class="pp-remove-cur" title="Remove photo" aria-label="Remove photo">×</button>
+  <!-- PHOTO PREVIEW MODAL (FULL-SCREEN MIDNIGHT VIEW) -->
+  <div id="photoPreviewModal" class="modal-backdrop pp-fullscreen hidden">
+    <div class="pp-shell">
+      <header class="pp-topbar">
+        <button type="button" class="pp-cancel-link" id="ppCancelBtn">Cancel</button>
+        <div class="pp-title" id="ppTitle">1 photo</div>
+        <div class="pp-topbar-spacer"></div>
+      </header>
+      <div class="pp-body">
+        <div class="pp-stage">
+          <img id="ppMainImg" src="" alt="Preview" />
+          <span id="ppCount" class="pp-count hidden"></span>
+          <button type="button" id="ppRemoveCur" class="pp-remove-cur hidden" title="Remove photo" aria-label="Remove photo">×</button>
+        </div>
+        <div class="pp-meta-pill" id="ppMetaPill">JPG · 0 KB · Standard</div>
       </div>
-      <div id="ppThumbs" class="pp-thumbs hidden"></div>
-      <div class="pp-controls">
-        <input type="text" id="ppCaptionIn" placeholder="Add a caption..." maxlength="400" autocomplete="off" />
-        <button type="button" id="ppOnceBtn" class="pp-once-btn" title="View Once" aria-label="Toggle View Once">①</button>
-      </div>
-      <div class="modal-btn-group">
-        <button type="button" class="btn-accent" id="ppSendBtn">Send</button>
-        <button type="button" class="btn-secondary" id="ppCancelBtn">Cancel</button>
+      <div class="pp-footer">
+        <div id="ppThumbs" class="pp-thumbs hidden"></div>
+        <div class="pp-controls">
+          <input type="text" id="ppCaptionIn" placeholder="Add a caption..." maxlength="400" autocomplete="off" />
+          <button type="button" id="ppOnceBtn" class="pp-once-btn" title="View Once" aria-label="Toggle View Once">①</button>
+          <button type="button" class="pp-send-circle" id="ppSendBtn" aria-label="Send photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -6595,7 +7555,7 @@ Attendees: Operations, Support Lead, QA
     ];
 
     const SKINS = [
-      { id: "midnight", label: "Midnight Glass", theme: "dark", bg: "#050811", dot: "linear-gradient(135deg,#0b1222,#3b6fd8)" },
+      { id: "midnight", label: "Midnight", theme: "dark", bg: "#0d1321", dot: "linear-gradient(135deg,#0d1321,#3a6ef6)" },
       { id: "obsidian", label: "Obsidian", theme: "dark", bg: "#000000", dot: "linear-gradient(135deg,#000000,#27272a)" },
       { id: "espresso", label: "Espresso", theme: "dark", bg: "#0f0b09", dot: "linear-gradient(135deg,#1c1410,#8b5a3c)" },
       { id: "alabaster", label: "Alabaster", theme: "light", bg: "#f5f6f8", dot: "linear-gradient(135deg,#ffffff,#cbd5e1)" }
@@ -7118,6 +8078,19 @@ Attendees: Operations, Support Lead, QA
       return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
+    function formatTime24(ts) {
+      if (!ts) return "";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function buildTicksSvg(seen) {
+      if (seen) {
+        return `<svg class="msg-tick seen" width="14" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Seen"><path d="M1 5.8L4.2 9L10.5 1.8"/><path d="M5.6 5.8L8.8 9L15 1.8"/></svg>`;
+      }
+      return `<svg class="msg-tick" width="12" height="11" viewBox="0 0 12 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Sent"><path d="M1.2 5.8L4.4 9L10.8 1.8"/></svg>`;
+    }
+
     function formatDateLabel(ts) {
       const d = ts.toDate ? ts.toDate() : new Date(ts);
       const today = new Date();
@@ -7304,12 +8277,21 @@ Attendees: Operations, Support Lead, QA
       e.preventDefault();
       unlockAudio();
       joinError.textContent = "";
-      const name = nameInput.value.trim();
+      if (!auth.currentUser) {
+        joinError.textContent = "Continue with Google first to enter.";
+        googleSignInBtn?.focus();
+        return;
+      }
+      const name = (nameInput.value.trim() || auth.currentUser.displayName?.split(" ")[0] || auth.currentUser.email?.split("@")[0] || "").slice(0, 24);
       const room = sanitizeRoomId(roomInput.value);
       const pin = pinInput.value.trim();
 
-      if (!auth.currentUser) return (joinError.textContent = "Please sign in with Google first.");
-      if (!name || !room) return (joinError.textContent = "Enter both a name and Room ID.");
+      if (!room) return (joinError.textContent = "Enter a Room ID.");
+      if (!name) {
+        $("nameFieldWrap")?.classList.remove("hidden");
+        nameInput.focus();
+        return (joinError.textContent = "Enter your display name.");
+      }
       if (pin && !/^\d{4}$/.test(pin)) return (joinError.textContent = "PIN must be 4 digits.");
 
       joinBtn.disabled = true; joinBtn.textContent = "Connecting...";
@@ -7472,20 +8454,28 @@ Attendees: Operations, Support Lead, QA
           typingBubble.classList.add("hidden");
         }
 
-        // Presence
+        // Presence + header partner label & weather snippet
         const presence = roomData.presence || {};
         const others = Object.entries(presence).filter(([u]) => u !== currentUser);
         if (others.length) {
           const onlineOther = others.find(([, p]) => p && p.online && now - (p.lastSeen || 0) < 45000);
+          const primaryName = onlineOther ? onlineOther[0] : (others.sort((a, b) => (b[1]?.lastSeen || 0) - (a[1]?.lastSeen || 0)), others[0][0]);
+          const disp = getDisplayName(primaryName);
+          if (others.length === 1 && disp) {
+            roomTitle.textContent = disp;
+            const avSrc = roomData?.avatars?.[primaryName];
+            if (avSrc) roomAvatar.innerHTML = `<img src="${avSrc}" alt="" />`;
+            else roomAvatar.textContent = disp.charAt(0).toUpperCase();
+          }
+          const wBit = window.__headerWeatherBit ? ` · ${window.__headerWeatherBit}` : "";
           if (onlineOther) {
             const mTxt = onlineOther[1].mood ? ` · ${onlineOther[1].mood}` : "";
-            roomStatus.textContent = `${onlineOther[0]} · Active now${mTxt}`;
+            roomStatus.textContent = `Active now${mTxt}${wBit}`;
             roomStatus.classList.add("online");
             onlineDot.classList.remove("hidden");
           } else {
-            others.sort((a, b) => (b[1]?.lastSeen || 0) - (a[1]?.lastSeen || 0));
-            const [name, p] = others[0];
-            roomStatus.textContent = p?.lastSeen ? `${name} · ${formatLastSeen(p.lastSeen)}` : `Signed in as ${currentUser}`;
+            const p = others[0][1];
+            roomStatus.textContent = (p?.lastSeen ? formatLastSeen(p.lastSeen) : `Signed in as ${currentUser}`) + wBit;
             roomStatus.classList.remove("online");
             onlineDot.classList.add("hidden");
           }
@@ -7505,6 +8495,9 @@ Attendees: Operations, Support Lead, QA
             decryptText(roomData.notesEnc.ct, roomData.notesEnc.iv).then((plain) => {
               if (document.activeElement !== sharedNotesArea) {
                 sharedNotesArea.value = plain !== null ? plain : "🔒 Encrypted notes (PIN required)";
+              }
+              if ($("hubSharedNote") && document.activeElement !== $("hubSharedNote")) {
+                $("hubSharedNote").value = sharedNotesArea.value;
               }
             });
           } else if (typeof roomData.notes === "string") {
@@ -7738,14 +8731,26 @@ Attendees: Operations, Support Lead, QA
           wrap.appendChild(pill);
         } else if (m.audio) {
           const bubble = document.createElement("div");
-          bubble.className = "bubble";
+          bubble.className = "bubble voice-bubble";
           const player = document.createElement("div");
           player.className = "voice-player";
+          const seed = String(m.id || "0").split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+          const barsHtml = Array.from({ length: 24 }, (_, bi) => {
+            const h = 22 + Math.abs(Math.sin((bi + 1) * 0.85 + seed * 0.37) * 58 + Math.cos((bi + 2) * 1.9 + seed) * 20);
+            const pct = Math.max(18, Math.min(96, Math.round(h)));
+            return `<span class="vw-bar" style="height:${pct}%"></span>`;
+          }).join("");
+          const tStrV = formatTime24(ts);
+          const ticksV = isOut ? buildTicksSvg((m.seenBy || []).some((u) => u !== currentUser)) : "";
           player.innerHTML = `
-            <button type="button" class="voice-play-btn">▶</button>
-            <div class="voice-track"><div class="voice-progress"></div></div>
-            <span class="voice-dur">${formatDur(m.audioDuration)}</span>
-            <button type="button" class="voice-speed-btn" title="Speed">1x</button>
+            <button type="button" class="voice-play-btn" aria-label="Play voice note">▶</button>
+            <div class="voice-main">
+              <div class="voice-track" role="slider" aria-label="Audio progress"><div class="voice-bars">${barsHtml}</div><div class="voice-progress"></div></div>
+              <div class="voice-foot">
+                <span class="voice-dur">${formatDur(m.audioDuration)}</span>
+                <span class="voice-time">${tStrV}${ticksV}</span>
+              </div>
+            </div>
           `;
           const playBtn = player.querySelector(".voice-play-btn");
           const prog = player.querySelector(".voice-progress");
@@ -7754,16 +8759,7 @@ Attendees: Operations, Support Lead, QA
 
           playBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            toggleVoiceNote(m.audio, m.audioDuration, playBtn, prog, durEl);
-          });
-          const spdBtn = player.querySelector(".voice-speed-btn");
-          spdBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const speeds = [1, 1.5, 2];
-            const cur = parseFloat(spdBtn.textContent) || 1;
-            const next = speeds[(speeds.indexOf(cur) + 1) % speeds.length];
-            spdBtn.textContent = next + "x";
-            if (activeAudio && activeAudio.src === m.audio) activeAudio.playbackRate = next;
+            toggleVoiceNote(m.audio, m.audioDuration, playBtn, prog, durEl, track);
           });
           track.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -7913,18 +8909,38 @@ Attendees: Operations, Support Lead, QA
           img.src = m.image; img.alt = "Photo";
           img.addEventListener("click", (e) => { e.stopPropagation(); openLightbox(m.image, false); });
           bubble.appendChild(img);
+          const tStrI = formatTime24(ts);
+          const ticksI = isOut ? buildTicksSvg((m.seenBy || []).some((u) => u !== currentUser)) : "";
           if (m.text) {
-            const cap = document.createElement("div");
+            const capRow = document.createElement("div");
+            capRow.className = "media-caption-row";
+            const cap = document.createElement("span");
             cap.className = "media-caption";
             cap.innerHTML = linkify(m.text);
-            bubble.appendChild(cap);
+            const stamp = document.createElement("span");
+            stamp.className = "bubble-stamp";
+            stamp.innerHTML = `${tStrI}${ticksI}`;
+            capRow.appendChild(cap);
+            capRow.appendChild(stamp);
+            bubble.appendChild(capRow);
+          } else if (tStrI) {
+            const stamp = document.createElement("span");
+            stamp.className = "media-stamp-float";
+            stamp.innerHTML = `${tStrI}${ticksI}`;
+            bubble.appendChild(stamp);
           }
           wrap.appendChild(bubble);
         } else {
           const bubble = document.createElement("div");
           const isHeart = m.text && m.text.trim() === "❤️";
-          bubble.className = `bubble ${isHeart ? "heart-only" : ""}`;
-          bubble.innerHTML = linkify(m.text || "");
+          bubble.className = `bubble ${isHeart ? "heart-only" : "text-bubble"}`;
+          if (isHeart) {
+            bubble.innerHTML = linkify(m.text || "");
+          } else {
+            const tStrT = formatTime24(ts);
+            const ticksT = isOut ? buildTicksSvg((m.seenBy || []).some((u) => u !== currentUser)) : "";
+            bubble.innerHTML = `<span class="bubble-text">${linkify(m.text || "")}</span><span class="bubble-stamp">${tStrT}${ticksT}</span>`;
+          }
           wrap.appendChild(bubble);
         }
 
@@ -7992,21 +9008,23 @@ Attendees: Operations, Support Lead, QA
           row.appendChild(wrap);
         }
 
+        const hasInlineStamp = !m.unsent && !m.viewOnce && !m.location && !m.file && !m.poll && !m.sticker && !m.spotify && !m.capsule && !m.gif && !m.videoNote && !m.video && !m.reel && !(m.text && m.text.trim() === "❤️" && !m.image && !m.audio);
         const isLast = idx === msgs.length - 1;
         const next = msgs[idx + 1];
-        if (isLast || !next || next.sender !== m.sender || m.edited) {
+        const parts = [];
+        if (m.starredBy?.includes(currentUser) && !m.unsent) parts.push("Starred");
+        if (m.silent && !m.unsent) parts.push("Silent");
+        if (m.expiresAt && !m.unsent) parts.push("Vanish");
+        if (m.edited && !m.unsent) parts.push("Edited");
+        if (!hasInlineStamp && (isLast || !next || next.sender !== m.sender)) {
+          const othersSeen = (m.seenBy || []).filter((u) => u !== currentUser);
+          if (isOut && othersSeen.length) parts.push("Seen");
+          const tStr = formatTime24(ts);
+          if (tStr) parts.push(tStr);
+        }
+        if (parts.length) {
           const meta = document.createElement("div");
           meta.className = "msg-meta";
-          const parts = [];
-          if (m.starredBy?.includes(currentUser) && !m.unsent) parts.push("Starred");
-          if (m.encrypted && !m.unsent) parts.push("E2EE");
-          if (m.silent && !m.unsent) parts.push("Silent");
-          if (m.expiresAt && !m.unsent) parts.push("Vanish");
-          if (m.edited && !m.unsent) parts.push("Edited");
-          const othersSeen = (m.seenBy || []).filter((u) => u !== currentUser);
-          if (isLast && isOut && othersSeen.length) parts.push("Seen");
-          const tStr = formatTime(ts);
-          if (tStr) parts.push(tStr);
           meta.textContent = parts.join(" · ");
           row.appendChild(meta);
         }
@@ -8048,7 +9066,14 @@ Attendees: Operations, Support Lead, QA
     let activeProg = null;
     let activeDurEl = null;
 
-    function toggleVoiceNote(src, fallbackDur, btn, prog, durEl) {
+    let activeTrackEl = null;
+    function setWaveProgress(trackEl, ratio) {
+      if (!trackEl) return;
+      const bars = trackEl.querySelectorAll(".vw-bar");
+      const lit = Math.round(ratio * bars.length);
+      bars.forEach((b, i) => b.classList.toggle("lit", i < lit));
+    }
+    function toggleVoiceNote(src, fallbackDur, btn, prog, durEl, trackEl) {
       if (activeAudio && activeAudio.src === src) {
         if (activeAudio.paused) {
           activeAudio.play(); btn.textContent = "⏸";
@@ -8061,18 +9086,23 @@ Attendees: Operations, Support Lead, QA
         activeAudio.pause();
         if (activePlayBtn) activePlayBtn.textContent = "▶";
         if (activeProg) activeProg.style.width = "0%";
+        setWaveProgress(activeTrackEl, 0);
       }
       const audio = new Audio(src);
       activeAudio = audio;
-      activePlayBtn = btn; activeProg = prog; activeDurEl = durEl;
+      activePlayBtn = btn; activeProg = prog; activeDurEl = durEl; activeTrackEl = trackEl || null;
       btn.textContent = "⏸";
       audio.addEventListener("timeupdate", () => {
         const d = audio.duration || fallbackDur || 1;
-        prog.style.width = `${Math.min(100, (audio.currentTime / d) * 100)}%`;
+        const ratio = Math.min(1, audio.currentTime / d);
+        if (prog) prog.style.width = `${ratio * 100}%`;
+        setWaveProgress(trackEl, ratio);
         durEl.textContent = formatDur(audio.currentTime);
       });
       audio.addEventListener("ended", () => {
-        btn.textContent = "▶"; prog.style.width = "0%";
+        btn.textContent = "▶";
+        if (prog) prog.style.width = "0%";
+        setWaveProgress(trackEl, 0);
         durEl.textContent = formatDur(fallbackDur || audio.duration);
         activeAudio = null;
       });
@@ -8327,16 +9357,17 @@ Attendees: Operations, Support Lead, QA
       if (editingMsg) {
         sendBtn.textContent = "Save";
         sendBtn.classList.add("save-mode");
-        sendBtn.classList.remove("heart");
+        sendBtn.classList.remove("hidden");
+        micBtn.classList.add("hidden");
       } else if (hasText) {
         sendBtn.innerHTML = SEND_ARROW_HTML;
-        sendBtn.classList.remove("save-mode", "heart");
+        sendBtn.classList.remove("save-mode", "hidden");
+        micBtn.classList.add("hidden");
       } else {
-        sendBtn.innerHTML = HEART_ICON_HTML;
+        sendBtn.classList.add("hidden");
         sendBtn.classList.remove("save-mode");
-        sendBtn.classList.add("heart");
+        micBtn.classList.remove("hidden");
       }
-      micBtn.classList.toggle("hidden", hasText);
     }
 
     msgInput.addEventListener("input", () => {
@@ -8449,16 +9480,34 @@ Attendees: Operations, Support Lead, QA
       $("photoPreviewModal").classList.add("hidden");
     }
 
+    function formatFileSize(bytes) {
+      if (!bytes) return "0 KB";
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
     function renderPhotoPreview() {
       if (!ppQueue.length) return closePhotoPreview();
       if (ppIdx >= ppQueue.length) ppIdx = ppQueue.length - 1;
-      $("ppMainImg").src = ppQueue[ppIdx].url;
+      const cur = ppQueue[ppIdx];
+      $("ppMainImg").src = cur.url;
+      const titleEl = $("ppTitle");
+      if (titleEl) titleEl.textContent = ppQueue.length === 1 ? "1 photo" : `${ppQueue.length} photos`;
       const countEl = $("ppCount");
+      const remEl = $("ppRemoveCur");
       if (ppQueue.length > 1) {
         countEl.textContent = `${ppIdx + 1} / ${ppQueue.length}`;
         countEl.classList.remove("hidden");
+        if (remEl) remEl.classList.remove("hidden");
       } else {
         countEl.classList.add("hidden");
+        if (remEl) remEl.classList.add("hidden");
+      }
+      const metaEl = $("ppMetaPill");
+      if (metaEl && cur.file) {
+        const extMatch = (cur.file.name || "").match(/\.([a-z0-9]+)$/i);
+        const ext = (extMatch ? extMatch[1] : (cur.file.type || "JPG").split("/").pop()).toUpperCase().replace("JPEG", "JPG");
+        const mode = (e2eeEnabled && currentPin) ? "Encrypted" : "Standard";
+        metaEl.textContent = `${ext}  ·  ${formatFileSize(cur.file.size)}  ·  ${mode}`;
       }
       const thumbsEl = $("ppThumbs");
       thumbsEl.innerHTML = "";
@@ -8475,8 +9524,9 @@ Attendees: Operations, Support Lead, QA
         thumbsEl.classList.add("hidden");
       }
       $("ppOnceBtn").classList.toggle("active", ppOnce);
-      const sendLabel = ppQueue.length > 1 ? `Send ${ppQueue.length} Photos` : "Send Photo";
-      $("ppSendBtn").textContent = ppOnce ? `${sendLabel} (View Once)` : sendLabel;
+      const sb = $("ppSendBtn");
+      sb.innerHTML = SEND_ARROW_HTML;
+      sb.title = ppOnce ? "Send (View Once)" : "Send photo";
     }
 
     $("ppOnceBtn").addEventListener("click", () => {
@@ -8509,7 +9559,8 @@ Attendees: Operations, Support Lead, QA
       let failed = 0;
       for (let i = 0; i < items.length; i++) {
         const file = items[i].file;
-        sendBtnEl.innerHTML = `<span class="spin-dot"></span>Sending ${i + 1}/${items.length}...`;
+        sendBtnEl.innerHTML = `<span class="spin-dot" style="margin:0;"></span>`;
+        if ($("ppTitle")) $("ppTitle").textContent = `Sending ${i + 1}/${items.length}...`;
         try {
           let imageVal;
           if (hasCloudinary() && file.size <= 25 * 1024 * 1024) {
@@ -8742,6 +9793,7 @@ Attendees: Operations, Support Lead, QA
     }
     navChat.addEventListener("click", () => switchMobileTab("chat"));
     navReels.addEventListener("click", () => switchMobileTab("reels"));
+    $("reelsBackBtn")?.addEventListener("click", () => switchMobileTab("chat"));
 
     // ---- INFO DRAWER, MEDIA GALLERY & SHARED NOTES ----
     function openDrawer() { infoDrawer.classList.add("open"); }
@@ -8775,14 +9827,17 @@ Attendees: Operations, Support Lead, QA
             const encN = await encryptText(sharedNotesArea.value);
             if (encN) {
               await setDoc(doc(db, "rooms", currentRoom), { notes: "", notesEnc: encN }, { merge: true });
-              notesStatus.textContent = "Synced · 🔒";
+              notesStatus.textContent = "Synced · Encrypted";
+              if ($("hubNoteStatus")) $("hubNoteStatus").textContent = "Synced";
               return;
             }
           }
           await setDoc(doc(db, "rooms", currentRoom), { notes: sharedNotesArea.value, notesEnc: null }, { merge: true });
           notesStatus.textContent = "Synced";
+          if ($("hubNoteStatus")) $("hubNoteStatus").textContent = "Synced";
         } catch (_) {
           notesStatus.textContent = "Save failed";
+          if ($("hubNoteStatus")) $("hubNoteStatus").textContent = "Save failed";
         }
       }, 600);
     });
@@ -9370,10 +10425,8 @@ Attendees: Operations, Support Lead, QA
       });
     }
 
-    $("callBtn").addEventListener("click", () => {
-      $("callRoomLabel").textContent = currentRoom;
-      $("callChoiceModal").classList.remove("hidden");
-    });
+    $("callBtn").addEventListener("click", () => startCall(false));
+    $("videoCallBtn")?.addEventListener("click", () => startCall(true));
     $("closeCallChoice").addEventListener("click", () => $("callChoiceModal").classList.add("hidden"));
     $("startAudioCallBtn").addEventListener("click", () => startCall(false));
     $("startVideoCallBtn").addEventListener("click", () => startCall(true));
@@ -9801,9 +10854,59 @@ Attendees: Operations, Support Lead, QA
       }
     });
 
+    // ---- 4-BOX PIN INPUT SYNC ----
+    const pinBoxes = [0, 1, 2, 3].map((i) => $(`pinBox${i}`)).filter(Boolean);
+    function syncPinBoxesFromHidden() {
+      const val = (pinInput.value || "").replace(/\D/g, "").slice(0, 4);
+      pinBoxes.forEach((box, i) => {
+        box.value = val[i] || "";
+        box.parentElement?.classList.toggle("filled", !!val[i]);
+      });
+    }
+    function syncHiddenFromPinBoxes() {
+      pinInput.value = pinBoxes.map((b) => (b.value || "").replace(/\D/g, "").slice(0, 1)).join("");
+      pinBoxes.forEach((box) => box.parentElement?.classList.toggle("filled", !!box.value));
+    }
+    pinBoxes.forEach((box, idx) => {
+      box.addEventListener("input", () => {
+        const d = box.value.replace(/\D/g, "").slice(-1);
+        box.value = d;
+        syncHiddenFromPinBoxes();
+        if (d && idx < pinBoxes.length - 1) pinBoxes[idx + 1].focus();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && idx > 0) {
+          pinBoxes[idx - 1].value = "";
+          pinBoxes[idx - 1].focus();
+          syncHiddenFromPinBoxes();
+        } else if (e.key === "ArrowLeft" && idx > 0) {
+          pinBoxes[idx - 1].focus();
+        } else if (e.key === "ArrowRight" && idx < pinBoxes.length - 1) {
+          pinBoxes[idx + 1].focus();
+        }
+      });
+      box.addEventListener("paste", (e) => {
+        const txt = (e.clipboardData?.getData("text") || "").replace(/\D/g, "").slice(0, 4);
+        if (!txt) return;
+        e.preventDefault();
+        pinInput.value = txt;
+        syncPinBoxesFromHidden();
+        const nextIdx = Math.min(txt.length, pinBoxes.length - 1);
+        pinBoxes[nextIdx].focus();
+      });
+    });
+    syncPinBoxesFromHidden();
+
+    $("toggleNameBtn")?.addEventListener("click", () => {
+      $("nameFieldWrap")?.classList.toggle("hidden");
+      if (!$("nameFieldWrap")?.classList.contains("hidden")) nameInput.focus();
+    });
+
     onAuthStateChanged(auth, (user) => {
       authUser = user || null;
       if (user) {
+        authError.textContent = "";
+        joinError.textContent = "";
         authGate.classList.add("hidden");
         authUserBar.classList.remove("hidden");
         joinForm.classList.remove("hidden");
@@ -9816,10 +10919,13 @@ Attendees: Operations, Support Lead, QA
         if (!nameInput.value && user.displayName) {
           nameInput.value = user.displayName.split(" ")[0].slice(0, 24);
         }
+        if (!nameInput.value && user.email) {
+          nameInput.value = user.email.split("@")[0].slice(0, 24);
+        }
         if (!autoJoinTried && localStorage.getItem("direct_auto_join") === "1" && nameInput.value && roomInput.value) {
           autoJoinTried = true;
           const savedPin = localStorage.getItem("direct_auto_pin") || "";
-          if (savedPin) pinInput.value = savedPin;
+          if (savedPin) { pinInput.value = savedPin; syncPinBoxesFromHidden(); }
           setTimeout(() => {
             if (!currentRoom && auth.currentUser) joinForm.requestSubmit();
           }, 120);
@@ -9828,10 +10934,10 @@ Attendees: Operations, Support Lead, QA
         autoJoinTried = false;
         if (currentRoom) leaveApp();
         authUserBar.classList.add("hidden");
-        joinForm.classList.add("hidden");
         authGate.classList.remove("hidden");
         authStatusText.classList.add("hidden");
         googleSignInBtn.classList.remove("hidden");
+        joinForm.classList.remove("hidden");
       }
     });
 
@@ -9865,9 +10971,11 @@ Attendees: Operations, Support Lead, QA
       searchBar.classList.remove("hidden");
       searchInput.focus();
     });
-    $("dqLock").addEventListener("click", () => { closeDrawer(); openLock(); });
-    $("dqShare").addEventListener("click", () => { closeDrawer(); $("shareBtn").click(); });
-    $("dqGames").addEventListener("click", () => { closeDrawer(); openGames(); });
+    $("dqLock")?.addEventListener("click", () => { closeDrawer(); openLock(); });
+    $("dqShare")?.addEventListener("click", () => { closeDrawer(); $("shareBtn").click(); });
+    $("dqGames")?.addEventListener("click", () => { closeDrawer(); openGames(); });
+    $("dqNotif")?.addEventListener("click", () => { closeDrawer(); $("notifBtn").click(); });
+    $("dqDecoy")?.addEventListener("click", () => { closeDrawer(); toggleDecoy(true); });
 
     // ---- SOUND SELECTOR ----
     $("soundSelect").value = localStorage.getItem("direct_sound") || "classic";
@@ -10653,8 +11761,18 @@ Attendees: Operations, Support Lead, QA
       }
       joinWrap.classList.remove("hidden");
       joinChips.innerHTML = "";
-      list.forEach((r) => {
-        joinChips.appendChild(buildRecentChip(r, () => { roomInput.value = r; nameInput.focus(); }));
+      list.forEach((r, idx) => {
+        const chip = buildRecentChip(r, () => {
+          roomInput.value = r;
+          renderRecentRooms();
+          (pinBoxes[0] || roomInput).focus();
+        });
+        if (idx === 0 || r === roomInput.value.trim()) {
+          chip.classList.add("is-active");
+          const btn = chip.querySelector(".recent-chip");
+          if (btn) btn.innerHTML = `<span class="chip-dot"></span><span>${escapeHtml(r)}</span>`;
+        }
+        joinChips.appendChild(chip);
       });
 
       const others = list.filter((r) => r !== currentRoom);
@@ -10667,6 +11785,7 @@ Attendees: Operations, Support Lead, QA
             leaveApp();
             roomInput.value = r;
             pinInput.value = "";
+            if (typeof syncPinBoxesFromHidden === "function") syncPinBoxesFromHidden();
             showToast(`Selected room: ${r}`);
           }));
         });
@@ -11649,23 +12768,77 @@ Attendees: Operations, Support Lead, QA
     callOv.addEventListener("pointerup", () => { cDrag = false; });
 
     // ---- TOGETHER HUB NAVIGATION ----
+    let activeHubTab = "home";
+    function updateHubOverviewMeta() {
+      if ($("hubRoomSub")) $("hubRoomSub").textContent = currentRoom || "direct";
+      const nowT = Date.now();
+      const sealed = allMessages.filter((m) => m.capsule && !m.unsent && (m.capsule.unlockAt || 0) > nowT).length;
+      if ($("hubCapCount")) $("hubCapCount").textContent = `${sealed} sealed`;
+      const hn = $("hubSharedNote");
+      if (hn && document.activeElement !== hn && sharedNotesArea) {
+        hn.value = sharedNotesArea.value;
+      }
+      if ($("hubNoteStatus") && notesStatus) {
+        $("hubNoteStatus").textContent = notesStatus.textContent || "Synced";
+      }
+    }
+    function setHubTab(name) {
+      const target = name || "home";
+      activeHubTab = target;
+      const isHome = target === "home";
+      $("hubSubNav")?.classList.toggle("hidden", isHome);
+      if ($("hubMainTitle")) {
+        const titles = { home: "Together", daily: "Daily Question", swipe: "Swipe", touch: "Touch Pad", ambient: "Soundscape", memories: "Timeline", calendar: "Shifts", habits: "Habits", split: "Split" };
+        $("hubMainTitle").textContent = titles[target] || "Together";
+      }
+      document.querySelectorAll("#hubTabs button").forEach((b) => b.classList.toggle("active", b.dataset.htab === target));
+      document.querySelectorAll(".htab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `htab-${target}`));
+    }
     const openHub = (tab) => {
       $("hubModal").classList.remove("hidden");
-      if (tab) setHubTab(tab);
+      setHubTab(tab || "home");
+      updateHubOverviewMeta();
+      refreshWeather();
       renderCalendar();
       renderDailyQ();
     };
-    $("hubBtn").addEventListener("click", () => openHub());
-    $("navHub").addEventListener("click", () => openHub());
-    $("attHubBtn").addEventListener("click", () => openHub());
-    $("closeHubBtn").addEventListener("click", () => $("hubModal").classList.add("hidden"));
-    function setHubTab(name) {
-      document.querySelectorAll("#hubTabs button").forEach((b) => b.classList.toggle("active", b.dataset.htab === name));
-      document.querySelectorAll(".htab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `htab-${name}`));
-    }
+    $("hubBtn").addEventListener("click", () => openHub("home"));
+    $("navHub").addEventListener("click", () => openHub("home"));
+    $("attHubBtn").addEventListener("click", () => openHub("home"));
+    $("closeHubBtn").addEventListener("click", () => {
+      if (activeHubTab !== "home") setHubTab("home");
+      else $("hubModal").classList.add("hidden");
+    });
+    $("hubBackHomeBtn")?.addEventListener("click", () => setHubTab("home"));
     $("hubTabs").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-htab]");
       if (b) setHubTab(b.dataset.htab);
+    });
+    $("hubMorePills")?.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-open-htab]");
+      if (b) setHubTab(b.dataset.openHtab);
+    });
+    $("spWatchBtn")?.addEventListener("click", () => {
+      $("hubModal").classList.add("hidden");
+      if (window.innerWidth <= 820) switchMobileTab("reels");
+      else reelsPane.classList.remove("hidden");
+    });
+    $("spCapsuleBtn")?.addEventListener("click", () => {
+      $("hubModal").classList.add("hidden");
+      $("capsuleModal").classList.remove("hidden");
+    });
+    $("spGamesBtn")?.addEventListener("click", () => {
+      $("hubModal").classList.add("hidden");
+      openGames();
+    });
+    $("spP2pBtn")?.addEventListener("click", () => {
+      $("hubModal").classList.add("hidden");
+      $("p2pModal").classList.remove("hidden");
+    });
+    $("hubSharedNote")?.addEventListener("input", () => {
+      sharedNotesArea.value = $("hubSharedNote").value;
+      sharedNotesArea.dispatchEvent(new Event("input"));
+      if ($("hubNoteStatus")) $("hubNoteStatus").textContent = "Saving...";
     });
 
     // ---- 1. BLIND DAILY QUESTION ----
@@ -12113,30 +13286,69 @@ Attendees: Operations, Support Lead, QA
       if (!force && sig === lastWeatherSig && Date.now() - lastWeatherFetch < 600000) return;
       lastWeatherFetch = Date.now();
       lastWeatherSig = sig;
+      if ($("hubCityCount")) $("hubCityCount").textContent = `${cities.length} ${cities.length === 1 ? "city" : "cities"}`;
       if (!cities.length) {
-        const emptyHtml = `<div class="weather-empty">No cities added yet. Search below to add one.</div>`;
-        $("drawerWeatherGrid").innerHTML = `<div class="weather-empty">No cities set. Add one in Together → Weather.</div>`;
+        const emptyHtml = `<div class="weather-empty">No cities added yet. Search above to add one.</div>`;
+        $("drawerWeatherGrid").innerHTML = `<div class="weather-empty">No cities set. Add one in Together.</div>`;
         $("hubWeatherGrid").innerHTML = emptyHtml;
+        window.__headerWeatherBit = "";
         return;
+      }
+      function wmoDesc(code, isDay) {
+        if (code === 0) return isDay === 0 ? "Clear night" : "Clear sky";
+        if (code <= 2) return isDay === 0 ? "Partly clear" : "Partly cloudy";
+        if (code === 3) return "Overcast";
+        if (code <= 48) return "Light mist";
+        if (code <= 57) return "Light drizzle";
+        if (code <= 67) return "Light rain";
+        if (code <= 77) return "Snow";
+        if (code <= 82) return "Rain showers";
+        return "Thunderstorm";
+      }
+      function wmoIconDay(code, isDay) {
+        if (code === 0 && isDay === 0) {
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        }
+        return wmoIcon(code).replace('width="17" height="17"', 'width="22" height="22"').replace('stroke-width="1.75"', 'stroke-width="1.5"');
       }
       try {
         const results = await Promise.all(cities.map(async (c, idx) => {
-          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&timezone=auto`);
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`);
           const data = await res.json();
           const temp = Math.round(data.current?.temperature_2m ?? 0);
-          const ico = wmoIcon(data.current?.weather_code ?? 0);
+          const code = data.current?.weather_code ?? 0;
+          const isDay = data.current?.is_day ?? 1;
+          const hi = data.daily?.temperature_2m_max?.[0];
+          const lo = data.daily?.temperature_2m_min?.[0];
+          const hiLo = (hi != null && lo != null) ? `H ${Math.round(hi)}° · L ${Math.round(lo)}°` : "";
           const tz = data.timezone || "Asia/Kolkata";
-          const timeStr = new Date().toLocaleTimeString([], { timeZone: tz, hour: "2-digit", minute: "2-digit" });
-          return { idx, name: c.name, temp, ico, timeStr };
+          const timeStr = new Date().toLocaleTimeString([], { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false });
+          return { idx, name: c.name, temp, desc: wmoDesc(code, isDay), hiLo, ico: wmoIcon(code), icoLg: wmoIconDay(code, isDay), timeStr };
         }));
-        // Ignore stale fetch if cities changed while awaiting network
         const curSig = getActiveWeatherCities().map((c) => `${c.name}:${Number(c.lat).toFixed(3)}:${Number(c.lon).toFixed(3)}`).join("|");
         if (curSig !== sig) return;
+        const pickForHeader = results[1] || results[0];
+        window.__headerWeatherBit = pickForHeader ? `${pickForHeader.name} ${pickForHeader.temp}°` : "";
+        if (currentRoom && roomStatus && roomStatus.textContent) {
+          const baseStatus = roomStatus.textContent.replace(/\s·\s[^·]+-?\d+°$/, "");
+          roomStatus.textContent = window.__headerWeatherBit ? `${baseStatus} · ${window.__headerWeatherBit}` : baseStatus;
+        }
         $("drawerWeatherGrid").innerHTML = results.map((r) =>
           `<div class="weather-card"><div class="weather-city">${escapeHtml(r.name)}</div><div class="weather-temp-row">${r.ico}<span class="weather-temp">${r.temp}°</span></div><div class="weather-time">${r.timeStr}</div></div>`
         ).join("");
         $("hubWeatherGrid").innerHTML = results.map((r) =>
-          `<div class="weather-card"><button type="button" class="weather-del-btn" data-widx="${r.idx}" title="Remove ${escapeHtml(r.name)}" aria-label="Remove city">×</button><div class="weather-city">${escapeHtml(r.name)}</div><div class="weather-temp-row">${r.ico}<span class="weather-temp">${r.temp}°</span></div><div class="weather-time">${r.timeStr}</div></div>`
+          `<div class="w-row-card">
+            <div class="w-row-left">
+              <div class="w-row-city">${escapeHtml(r.name)}</div>
+              <div class="w-row-desc">${escapeHtml(r.desc)}</div>
+              ${r.hiLo ? `<div class="w-row-hilo">${r.hiLo}</div>` : ""}
+            </div>
+            <div class="w-row-right">
+              <span class="w-row-ico">${r.icoLg}</span>
+              <span class="w-row-temp">${r.temp}°</span>
+              <button type="button" class="weather-del-btn w-row-del" data-widx="${r.idx}" title="Remove ${escapeHtml(r.name)}" aria-label="Remove city">×</button>
+            </div>
+          </div>`
         ).join("");
       } catch (_) {}
     }
@@ -12594,6 +13806,7 @@ Attendees: Operations, Support Lead, QA
       renderExpenses(rd.expenses || []);
       renderCustomStickers(rd.stickers || []);
       if (Array.isArray(rd.weatherCities)) refreshWeather();
+      if (typeof updateHubOverviewMeta === "function") updateHubOverviewMeta();
     }
     renderDailyQ();
     renderSwipe();
