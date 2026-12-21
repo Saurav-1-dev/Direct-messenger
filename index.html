@@ -1,9 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-skin="midnight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#000000" id="themeColorMeta" />
+  <meta name="theme-color" content="#070b14" id="themeColorMeta" />
+  <style id="bootCriticalCss">html,body{background:#070b14;color:#eef2ff;margin:0;padding:0;}</style>
+  <script>
+    (function () {
+      try {
+        var skin = localStorage.getItem("direct_skin");
+        if (!skin) {
+          var legacy = localStorage.getItem("direct_theme");
+          skin = legacy === "light" ? "alabaster" : "midnight";
+        }
+        var map = {
+          midnight: { theme: "dark", bg: "#070b14", fg: "#eef2ff" },
+          obsidian: { theme: "dark", bg: "#000000", fg: "#f4f4f5" },
+          espresso: { theme: "dark", bg: "#120e0c", fg: "#f5ebe0" },
+          alabaster: { theme: "light", bg: "#f6f7f9", fg: "#111827" }
+        };
+        var cfg = map[skin] || map.midnight;
+        document.documentElement.setAttribute("data-skin", skin in map ? skin : "midnight");
+        document.documentElement.setAttribute("data-theme", cfg.theme);
+        document.documentElement.style.backgroundColor = cfg.bg;
+        var m = document.getElementById("themeColorMeta");
+        if (m) m.content = cfg.bg;
+        var cs = document.getElementById("bootCriticalCss");
+        if (cs) cs.textContent = "html,body{background:" + cfg.bg + ";color:" + cfg.fg + ";margin:0;padding:0;}";
+      } catch (_) {}
+      setTimeout(function () {
+        if (!window.__DIRECT_BOOTED) {
+          var el = document.getElementById("bootOverlay");
+          if (el) el.classList.remove("hidden");
+        }
+      }, 10000);
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Direct" />
@@ -13,14 +45,14 @@
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-secondary: #f5f5f5;
-      --bg-elevated: #ffffff;
-      --text: #0f0f0f;
-      --text-muted: #737373;
-      --border: #e5e5e5;
-      --bubble-in: #efefef;
-      --bubble-in-text: #0f0f0f;
+      --bg: #070b14;
+      --bg-secondary: #101726;
+      --bg-elevated: #141c2f;
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --bubble-in: rgba(20, 29, 48, 0.94);
+      --bubble-in-text: #eef2ff;
       --bubble-out: linear-gradient(135deg, #6c5ce7 0%, #a334fa 50%, #ff3b5c 100%);
       --bubble-out-text: #ffffff;
       --chat-bg-pattern: none;
@@ -3690,9 +3722,577 @@
       .msg-row { max-width: 86%; }
       .decoy-page { padding: 24px 20px; }
     }
+
+    /* =========================================================
+       v13 SKINS: MIDNIGHT GLASS, OBSIDIAN, ESPRESSO, ALABASTER
+       Frosted glass kept strictly on chrome/modals/cards (never
+       on scrolling chat bubbles) for smooth mobile performance.
+       ========================================================= */
+    .boot-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(7, 11, 20, 0.94);
+      color: #eef2ff;
+    }
+    .boot-card {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(20, 28, 47, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .boot-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .boot-sub { font-size: 13px; color: #94a3b8; line-height: 1.45; margin-bottom: 18px; }
+    .boot-actions { display: flex; flex-direction: column; gap: 8px; }
+    .boot-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.14);
+      color: #eef2ff;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .boot-btn.primary { background: #3b82f6; border-color: transparent; color: #fff; }
+
+    /* Skin: Midnight Glass (Default) */
+    [data-skin="midnight"] {
+      --bg: #070b14;
+      --bg-canvas: radial-gradient(circle at 16% 0%, rgba(56, 189, 248, 0.09), transparent 45%),
+                   radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.11), transparent 44%),
+                   #070b14;
+      --bg-secondary: rgba(15, 23, 42, 0.78);
+      --bg-elevated: rgba(16, 24, 42, 0.88);
+      --glass-chrome: rgba(10, 16, 30, 0.74);
+      --glass-card: rgba(15, 23, 42, 0.72);
+      --glass-blur: blur(18px) saturate(140%);
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --bubble-in: rgba(19, 28, 48, 0.94);
+      --bubble-in-text: #eef2ff;
+      --bubble-in-border: rgba(148, 163, 184, 0.12);
+      --bubble-out: linear-gradient(135deg, #274785 0%, #373c8a 100%);
+      --bubble-out-text: #f8fafc;
+      --accent: #60a5fa;
+      --shadow: 0 18px 48px rgba(2, 6, 23, 0.65);
+    }
+
+    /* Skin: Obsidian (True AMOLED Pitch Black) */
+    [data-skin="obsidian"] {
+      --bg: #000000;
+      --bg-canvas: #000000;
+      --bg-secondary: #0f0f12;
+      --bg-elevated: rgba(18, 18, 22, 0.94);
+      --glass-chrome: rgba(8, 8, 10, 0.84);
+      --glass-card: rgba(18, 18, 22, 0.88);
+      --glass-blur: blur(14px);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --bubble-in: #18181b;
+      --bubble-in-text: #f4f4f5;
+      --bubble-in-border: rgba(255, 255, 255, 0.06);
+      --bubble-out: linear-gradient(135deg, #2e2e34 0%, #1f1f24 100%);
+      --bubble-out-text: #fafafa;
+      --accent: #e4e4e7;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Skin: Espresso (Warm Dark Roast) */
+    [data-skin="espresso"] {
+      --bg: #120e0c;
+      --bg-canvas: radial-gradient(circle at 20% 0%, rgba(214, 158, 116, 0.08), transparent 48%), #120e0c;
+      --bg-secondary: #1c1512;
+      --bg-elevated: rgba(30, 23, 19, 0.92);
+      --glass-chrome: rgba(20, 15, 13, 0.82);
+      --glass-card: rgba(30, 23, 19, 0.84);
+      --glass-blur: blur(16px) saturate(120%);
+      --text: #f5ebe0;
+      --text-muted: #b8a392;
+      --border: rgba(245, 222, 200, 0.10);
+      --border-strong: rgba(245, 222, 200, 0.18);
+      --bubble-in: #251c17;
+      --bubble-in-text: #f5ebe0;
+      --bubble-in-border: rgba(245, 222, 200, 0.08);
+      --bubble-out: linear-gradient(135deg, #7c4d32 0%, #5c3723 100%);
+      --bubble-out-text: #fff8f1;
+      --accent: #d69e74;
+      --shadow: 0 16px 42px rgba(8, 5, 3, 0.7);
+    }
+
+    /* Skin: Alabaster (Crisp Light Paper) */
+    [data-skin="alabaster"] {
+      --bg: #f6f7f9;
+      --bg-canvas: radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.05), transparent 46%), #f6f7f9;
+      --bg-secondary: #eef0f4;
+      --bg-elevated: rgba(255, 255, 255, 0.92);
+      --glass-chrome: rgba(255, 255, 255, 0.80);
+      --glass-card: rgba(255, 255, 255, 0.86);
+      --glass-blur: blur(18px) saturate(140%);
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --bubble-in: #e9ecf1;
+      --bubble-in-text: #111827;
+      --bubble-in-border: rgba(15, 23, 42, 0.04);
+      --bubble-out: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+      --bubble-out-text: #ffffff;
+      --accent: #2563eb;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Keep explicit user-selected accents working on top of skins */
+    [data-skin][data-accent="ocean"] { --bubble-out: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%); --accent: #00b4d8; }
+    [data-skin][data-accent="midnight"] { --bubble-out: linear-gradient(135deg, #3a0ca3 0%, #7209b7 100%); --accent: #9d4edd; }
+    [data-skin][data-accent="sunset"] { --bubble-out: linear-gradient(135deg, #f72585 0%, #ff7b00 100%); --accent: #ff7b00; }
+    [data-skin][data-accent="rose"] { --bubble-out: linear-gradient(135deg, #e11d48 0%, #fb7185 100%); --accent: #f43f5e; }
+    [data-skin][data-accent="forest"] { --bubble-out: linear-gradient(135deg, #059669 0%, #10b981 100%); --accent: #10b981; }
+    [data-skin][data-accent="mono"] { --bubble-out: linear-gradient(135deg, #404040 0%, #262626 100%); --accent: #a3a3a3; }
+
+    /* Apply ambient canvas & frosted chrome */
+    html, body, #joinScreen, #appShell {
+      background: var(--bg-canvas, var(--bg));
+    }
+    #chatPane {
+      background: transparent;
+    }
+    header.topbar,
+    .composer-wrap,
+    #mobileNav,
+    #searchBar {
+      background: var(--glass-chrome, var(--bg)) !important;
+      backdrop-filter: var(--glass-blur, none);
+      -webkit-backdrop-filter: var(--glass-blur, none);
+    }
+    header.topbar { border-bottom: 1px solid var(--border); z-index: 20; }
+    .composer-wrap { border-top: 1px solid var(--border); z-index: 15; }
+    .composer {
+      background: var(--glass-card, var(--bg-secondary));
+      border-color: var(--border-strong, var(--border));
+    }
+    .join-card,
+    .modal-card,
+    #infoDrawer,
+    #attachMenu {
+      background: var(--bg-elevated) !important;
+      backdrop-filter: var(--glass-blur, none);
+      -webkit-backdrop-filter: var(--glass-blur, none);
+      border-color: var(--border-strong, var(--border));
+    }
+    .hub-card,
+    .weather-card {
+      background: var(--glass-card, var(--bg-secondary));
+      border-color: var(--border);
+    }
+
+    /* Refined brand & buttons on skins (less cartoonish) */
+    [data-skin="midnight"] .brand-logo,
+    [data-skin="obsidian"] .brand-logo,
+    [data-skin="espresso"] .brand-logo,
+    [data-skin="alabaster"] .brand-logo {
+      background: var(--bubble-out);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-strong, var(--border));
+    }
+    [data-skin] .btn-primary {
+      background: var(--bubble-out);
+      color: var(--bubble-out-text, #fff);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    [data-skin="obsidian"] .btn-accent {
+      background: #f4f4f5;
+      color: #09090b;
+    }
+
+    /* Crisp semi-solid bubbles (NO backdrop-filter on scrolling rows) */
+    .msg-row.in .bubble {
+      border: 1px solid var(--bubble-in-border, transparent);
+    }
+    .msg-row.out .bubble {
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .bubble.media-bubble {
+      background: var(--bubble-in) !important;
+      border: 1px solid var(--border-strong, var(--border));
+    }
+    .media-caption {
+      padding: 7px 10px 6px;
+      font-size: 14px;
+      line-height: 1.38;
+      color: var(--text);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .msg-row.out .bubble.media-bubble {
+      background: var(--bubble-out) !important;
+    }
+    .msg-row.out .media-caption {
+      color: var(--bubble-out-text, #fff);
+    }
+
+    /* Subtle dark scrim behind custom wallpapers for readability */
+    #wpCustomBg {
+      filter: blur(10px) brightness(0.40);
+    }
+    #wpCustomBg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.42);
+    }
+    [data-theme="light"] #wpCustomBg {
+      filter: blur(10px) brightness(0.92) opacity(0.45);
+    }
+    [data-theme="light"] #wpCustomBg::after {
+      background: rgba(246, 247, 249, 0.45);
+    }
+
+    /* 4-skin picker grid in Chat Details */
+    .skin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .skin-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .skin-opt:active { transform: scale(0.98); }
+    .skin-opt.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .skin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Google Auth gate on Join Screen */
+    .auth-gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .auth-status-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 10px 0;
+    }
+    .btn-google {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn-google:active { transform: scale(0.985); }
+    .btn-google:disabled { opacity: 0.65; cursor: wait; }
+    .auth-user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .auth-user-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .auth-user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bubble-out);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .auth-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .auth-user-email {
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .auth-signout-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    /* Recent room chips with remove (x) button */
+    .recent-chip-wrap {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .recent-chip-wrap .recent-chip {
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      padding: 5px 6px 5px 11px;
+    }
+    .recent-chip-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 9px 4px 4px;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+    .recent-chip-del:hover { color: var(--danger); }
+
+    /* Multi-city weather search dropdown & remove button */
+    .weather-card { position: relative; }
+    .weather-del-btn {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .weather-del-btn:hover { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+    .weather-search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .weather-search-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 13px;
+    }
+    .weather-results {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .weather-res-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .weather-res-item small { color: var(--text-muted); font-size: 11px; }
+    .weather-res-item:hover { border-color: var(--accent); }
+    .weather-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 12px 8px;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* Photo preview modal */
+    #photoPreviewModal .modal-card {
+      max-width: 400px;
+      padding: 16px;
+    }
+    .pp-stage {
+      width: 100%;
+      max-height: 290px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .pp-stage img {
+      max-width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      display: block;
+    }
+    .pp-count {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.68);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pp-remove-cur {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.68);
+      color: #fff;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pp-thumbs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 2px;
+    }
+    .pp-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+    .pp-thumb.active { border-color: var(--accent); opacity: 1; }
+    .pp-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pp-controls input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      font-size: 14px;
+    }
+    .pp-once-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pp-once-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .spin-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: v13spin 0.7s linear infinite;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+    @keyframes v13spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
+  <div id="bootOverlay" class="boot-overlay hidden" role="alert">
+    <div class="boot-card">
+      <div class="boot-title">Direct is taking too long to load</div>
+      <p class="boot-sub">Check your internet connection or temporarily pause VPN / ad-blockers that may block Google Firebase scripts.</p>
+      <div class="boot-actions">
+        <button type="button" class="boot-btn primary" onclick="location.reload()">Retry</button>
+        <button type="button" class="boot-btn" onclick="(function(){try{if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});}if('caches'in window){caches.keys().then(function(k){Promise.all(k.map(function(x){return caches.delete(x);})).finally(function(){location.reload();});});return;}}catch(_){}location.reload();})()">Clear Cache &amp; Reload</button>
+      </div>
+    </div>
+  </div>
   <div id="fxLayer" aria-hidden="true"></div>
 
   <!-- JOIN SCREEN -->
@@ -3702,7 +4302,24 @@
       <h1>Direct</h1>
       <p class="sub">Private messages, voice notes &amp; reels</p>
 
-      <form id="joinForm">
+      <div id="authGate" class="auth-gate">
+        <div id="authStatusText" class="auth-status-text">Checking sign-in...</div>
+        <button type="button" class="btn-google hidden" id="googleSignInBtn">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+        <div class="error-msg" id="authError"></div>
+      </div>
+
+      <div id="authUserBar" class="auth-user-bar hidden">
+        <div class="auth-user-meta">
+          <div class="auth-user-avatar" id="authUserAvatar">G</div>
+          <div class="auth-user-email" id="authUserEmail"></div>
+        </div>
+        <button type="button" class="auth-signout-link" id="authSignOutBtn">Sign out</button>
+      </div>
+
+      <form id="joinForm" class="hidden">
         <div class="field">
           <label for="nameInput">Your name</label>
           <input id="nameInput" type="text" placeholder="Enter your name" maxlength="24" required autocomplete="off" />
@@ -3991,7 +4608,9 @@
         <div class="theme-grid" id="themeGrid"></div>
         <div class="wp-grid-opts" id="wpGridOpts"></div>
         <input type="file" id="wpPhotoInput" accept="image/*" class="hidden" />
-        <div class="setting-row" style="margin-top:8px;">
+        <div style="font-size:12px;color:var(--text-muted);margin:10px 0 6px;font-weight:600;">App Look</div>
+        <div class="skin-grid" id="skinGrid"></div>
+        <div class="setting-row" style="margin-top:6px;">
           <div>Dark Mode</div>
           <div class="switch" id="darkModeSwitch"></div>
         </div>
@@ -4212,7 +4831,8 @@
           <button class="btn-secondary" id="exportJsonBtn">Backup Room (.json)</button>
           <button class="btn-secondary" id="importJsonBtn">Restore Backup (.json)</button>
           <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
-          <button class="btn-secondary" id="switchRoomBtn">Switch Room / Logout</button>
+          <button class="btn-secondary" id="switchRoomBtn">Switch Room</button>
+          <button class="btn-secondary" id="googleSignOutBtn">Sign out of Google</button>
           <button class="btn-danger" id="clearChatBtn">Clear All Messages</button>
         </div>
       </div>
@@ -4831,9 +5451,12 @@
       <div id="htab-weather" class="htab-panel hidden">
         <div class="weather-grid" id="hubWeatherGrid"></div>
         <div class="hub-card">
-          <div class="int-field"><label>City 1 (e.g. Mumbai, Bhayandar)</label><input type="text" id="wCity1In" placeholder="Mumbai" /></div>
-          <div class="int-field"><label>City 2 (e.g. Pune)</label><input type="text" id="wCity2In" placeholder="Pune" /></div>
-          <button type="button" class="btn-accent" id="wSaveBtn" style="padding:8px;font-size:13px;">Update Cities</button>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;font-weight:600;">Add a city (tap × on a card to remove)</div>
+          <div class="weather-search-row">
+            <input type="text" id="wSearchIn" placeholder="Search city (e.g. Bhayandar, Pune)" autocomplete="off" />
+            <button type="button" class="btn-accent" id="wSearchBtn" style="width:auto;padding:8px 12px;font-size:12.5px;">Search</button>
+          </div>
+          <div id="wSearchResults" class="weather-results hidden"></div>
         </div>
         <div style="font-size:11px;color:var(--text-muted);text-align:center;">Live weather via Open-Meteo (free, no API key).</div>
       </div>
@@ -4931,6 +5554,28 @@ Attendees: Operations, Support Lead, QA
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
+  <!-- PHOTO PREVIEW MODAL -->
+  <div id="photoPreviewModal" class="modal-backdrop sheet-mode hidden">
+    <div class="modal-card">
+      <div class="sheet-handle"></div>
+      <h3 style="margin-bottom:8px;">Send Photo</h3>
+      <div class="pp-stage">
+        <img id="ppMainImg" src="" alt="Preview" />
+        <span id="ppCount" class="pp-count hidden"></span>
+        <button type="button" id="ppRemoveCur" class="pp-remove-cur" title="Remove photo" aria-label="Remove photo">×</button>
+      </div>
+      <div id="ppThumbs" class="pp-thumbs hidden"></div>
+      <div class="pp-controls">
+        <input type="text" id="ppCaptionIn" placeholder="Add a caption..." maxlength="400" autocomplete="off" />
+        <button type="button" id="ppOnceBtn" class="pp-once-btn" title="View Once" aria-label="Toggle View Once">①</button>
+      </div>
+      <div class="modal-btn-group">
+        <button type="button" class="btn-accent" id="ppSendBtn">Send</button>
+        <button type="button" class="btn-secondary" id="ppCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- LIGHTBOX -->
   <div id="lightbox" class="hidden">
     <button type="button" id="lbPrev" class="lb-nav hidden" aria-label="Previous">‹</button>
@@ -4945,7 +5590,15 @@ Attendees: Operations, Support Lead, QA
   </div>
 
   <script type="module">
+    window.__DIRECT_BOOTED = true;
+    const _bootEl = document.getElementById("bootOverlay");
+    if (_bootEl) _bootEl.classList.add("hidden");
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+      getRedirectResult, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getMessaging, getToken, onMessage, isSupported as isMessagingSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
     import {
       getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
@@ -4964,6 +5617,10 @@ Attendees: Operations, Support Lead, QA
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+    let authUser = null;
     let db;
     try {
       db = initializeFirestore(app, {
@@ -5179,11 +5836,31 @@ Attendees: Operations, Support Lead, QA
       { id: "mono", bg: "linear-gradient(135deg,#404040,#171717)" }
     ];
 
+    const SKINS = [
+      { id: "midnight", label: "Midnight Glass", theme: "dark", bg: "#070b14", dot: "linear-gradient(135deg,#0f172a,#373c8a)" },
+      { id: "obsidian", label: "Obsidian", theme: "dark", bg: "#000000", dot: "linear-gradient(135deg,#000000,#27272a)" },
+      { id: "espresso", label: "Espresso", theme: "dark", bg: "#120e0c", dot: "linear-gradient(135deg,#1c1512,#7c4d32)" },
+      { id: "alabaster", label: "Alabaster", theme: "light", bg: "#f6f7f9", dot: "linear-gradient(135deg,#ffffff,#cbd5e1)" }
+    ];
+
+    function applySkin(skinId) {
+      const skin = SKINS.find((s) => s.id === skinId) || SKINS[0];
+      document.documentElement.setAttribute("data-skin", skin.id);
+      document.documentElement.setAttribute("data-theme", skin.theme);
+      document.documentElement.style.backgroundColor = skin.bg;
+      $("themeColorMeta").content = skin.bg;
+      darkModeSwitch.classList.toggle("on", skin.theme === "dark");
+      localStorage.setItem("direct_skin", skin.id);
+      localStorage.setItem("direct_theme", skin.theme);
+      if (skin.theme === "dark") localStorage.setItem("direct_last_dark_skin", skin.id);
+      document.querySelectorAll(".skin-opt").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.id === skin.id);
+      });
+    }
+
     function applyTheme(mode) {
-      document.documentElement.setAttribute("data-theme", mode);
-      $("themeColorMeta").content = mode === "dark" ? "#000000" : "#ffffff";
-      darkModeSwitch.classList.toggle("on", mode === "dark");
-      localStorage.setItem("direct_theme", mode);
+      if (mode === "light") applySkin("alabaster");
+      else applySkin(localStorage.getItem("direct_last_dark_skin") || "midnight");
     }
 
     function applyAccent(accent) {
@@ -5205,7 +5882,21 @@ Attendees: Operations, Support Lead, QA
       themeGrid.appendChild(btn);
     });
 
-    applyTheme(localStorage.getItem("direct_theme") || "dark");
+    const skinGrid = $("skinGrid");
+    if (skinGrid) {
+      SKINS.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "skin-opt";
+        btn.dataset.id = s.id;
+        btn.innerHTML = `<span class="skin-dot" style="background:${s.dot}"></span><span>${s.label}</span>`;
+        btn.addEventListener("click", () => applySkin(s.id));
+        skinGrid.appendChild(btn);
+      });
+    }
+
+    const initialSkin = localStorage.getItem("direct_skin") || (localStorage.getItem("direct_theme") === "light" ? "alabaster" : "midnight");
+    applySkin(initialSkin);
     applyAccent(localStorage.getItem("direct_accent") || "classic");
 
     darkModeSwitch.addEventListener("click", () => {
@@ -5801,7 +6492,7 @@ Attendees: Operations, Support Lead, QA
     function showSyncError(err) {
       console.error(err);
       syncError.textContent = err?.code === "permission-denied"
-        ? "Database permission denied. Check Firestore Rules in Firebase Console."
+        ? `Access denied${authUser?.email ? " for " + authUser.email : ""}. Check approved emails in Firestore Rules.`
         : "Connection issue: " + (err?.message || "Unable to reach Firebase.");
       syncError.classList.remove("hidden");
     }
@@ -5859,6 +6550,7 @@ Attendees: Operations, Support Lead, QA
       const room = sanitizeRoomId(roomInput.value);
       const pin = pinInput.value.trim();
 
+      if (!auth.currentUser) return (joinError.textContent = "Please sign in with Google first.");
       if (!name || !room) return (joinError.textContent = "Enter both a name and Room ID.");
       if (pin && !/^\d{4}$/.test(pin)) return (joinError.textContent = "PIN must be 4 digits.");
 
@@ -5897,7 +6589,7 @@ Attendees: Operations, Support Lead, QA
         enterApp();
       } catch (err) {
         joinError.textContent = err?.code === "permission-denied"
-          ? "Firestore permission denied. Enable Test Mode in Firebase Console."
+          ? `Access denied for ${auth.currentUser?.email || "this account"}. Only approved emails in Firestore Rules can enter.`
           : (err?.message || "Could not connect.");
       } finally {
         joinBtn.disabled = false; joinBtn.textContent = "Enter Chat";
@@ -5972,6 +6664,10 @@ Attendees: Operations, Support Lead, QA
       messagesList.innerHTML = "";
       reelsFeed.innerHTML = "";
       currentRoom = "";
+      roomData = {};
+      lastWeatherSig = "";
+      lastWeatherFetch = 0;
+      renderRecentRooms();
     }
 
     $("switchRoomBtn").addEventListener("click", () => {
@@ -5979,6 +6675,16 @@ Attendees: Operations, Support Lead, QA
       localStorage.removeItem("direct_auto_pin");
       leaveApp();
     });
+
+    async function handleGoogleSignOut() {
+      localStorage.removeItem("direct_auto_join");
+      localStorage.removeItem("direct_auto_pin");
+      if (currentRoom) leaveApp();
+      try { await signOut(auth); } catch (_) {}
+      joinError.textContent = "";
+    }
+    $("googleSignOutBtn").addEventListener("click", handleGoogleSignOut);
+    $("authSignOutBtn").addEventListener("click", handleGoogleSignOut);
 
     async function updatePresence(online) {
       if (!currentRoom || !currentUser) return;
@@ -6449,6 +7155,12 @@ Attendees: Operations, Support Lead, QA
           img.src = m.image; img.alt = "Photo";
           img.addEventListener("click", (e) => { e.stopPropagation(); openLightbox(m.image, false); });
           bubble.appendChild(img);
+          if (m.text) {
+            const cap = document.createElement("div");
+            cap.className = "media-caption";
+            cap.innerHTML = linkify(m.text);
+            bubble.appendChild(cap);
+          }
           wrap.appendChild(bubble);
         } else {
           const bubble = document.createElement("div");
@@ -6946,24 +7658,135 @@ Attendees: Operations, Support Lead, QA
     // ---- PHOTO & VIEW ONCE ----
 
     photoBtn.addEventListener("click", () => photoInput.click());
+    function isImageFile(file) {
+      if (!file) return false;
+      if (file.type && file.type.startsWith("image/")) return true;
+      return /\.(jpe?g|png|gif|webp|bmp|avif|heic|heif|svg)$/i.test(file.name || "");
+    }
+
+    let ppQueue = [];
+    let ppIdx = 0;
+    let ppOnce = false;
+    let ppSending = false;
+
+    function closePhotoPreview() {
+      if (ppSending) return;
+      ppQueue.forEach((item) => { try { URL.revokeObjectURL(item.url); } catch (_) {} });
+      ppQueue = [];
+      ppIdx = 0;
+      ppOnce = false;
+      $("ppCaptionIn").value = "";
+      $("photoPreviewModal").classList.add("hidden");
+    }
+
+    function renderPhotoPreview() {
+      if (!ppQueue.length) return closePhotoPreview();
+      if (ppIdx >= ppQueue.length) ppIdx = ppQueue.length - 1;
+      $("ppMainImg").src = ppQueue[ppIdx].url;
+      const countEl = $("ppCount");
+      if (ppQueue.length > 1) {
+        countEl.textContent = `${ppIdx + 1} / ${ppQueue.length}`;
+        countEl.classList.remove("hidden");
+      } else {
+        countEl.classList.add("hidden");
+      }
+      const thumbsEl = $("ppThumbs");
+      thumbsEl.innerHTML = "";
+      if (ppQueue.length > 1) {
+        thumbsEl.classList.remove("hidden");
+        ppQueue.forEach((item, i) => {
+          const t = document.createElement("img");
+          t.src = item.url;
+          t.className = `pp-thumb ${i === ppIdx ? "active" : ""}`;
+          t.addEventListener("click", () => { ppIdx = i; renderPhotoPreview(); });
+          thumbsEl.appendChild(t);
+        });
+      } else {
+        thumbsEl.classList.add("hidden");
+      }
+      $("ppOnceBtn").classList.toggle("active", ppOnce);
+      const sendLabel = ppQueue.length > 1 ? `Send ${ppQueue.length} Photos` : "Send Photo";
+      $("ppSendBtn").textContent = ppOnce ? `${sendLabel} (View Once)` : sendLabel;
+    }
+
+    $("ppOnceBtn").addEventListener("click", () => {
+      if (ppSending) return;
+      ppOnce = !ppOnce;
+      renderPhotoPreview();
+    });
+    $("ppRemoveCur").addEventListener("click", () => {
+      if (ppSending || !ppQueue.length) return;
+      const [removed] = ppQueue.splice(ppIdx, 1);
+      try { URL.revokeObjectURL(removed.url); } catch (_) {}
+      renderPhotoPreview();
+    });
+    $("ppCancelBtn").addEventListener("click", closePhotoPreview);
+    $("ppCaptionIn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ppSendBtn").click(); }
+    });
+    $("ppSendBtn").addEventListener("click", async () => {
+      if (ppSending || !ppQueue.length) return;
+      ppSending = true;
+      const sendBtnEl = $("ppSendBtn");
+      const cancelBtnEl = $("ppCancelBtn");
+      const capEl = $("ppCaptionIn");
+      const caption = capEl.value.trim();
+      const items = [...ppQueue];
+      const isOnce = ppOnce;
+      sendBtnEl.disabled = true;
+      cancelBtnEl.disabled = true;
+      capEl.disabled = true;
+      let failed = 0;
+      for (let i = 0; i < items.length; i++) {
+        const file = items[i].file;
+        sendBtnEl.innerHTML = `<span class="spin-dot"></span>Sending ${i + 1}/${items.length}...`;
+        try {
+          let imageVal;
+          if (hasCloudinary() && file.size <= 25 * 1024 * 1024) {
+            imageVal = await uploadToCloudinary(file);
+          } else {
+            imageVal = await compressImage(file);
+          }
+          const payload = { image: imageVal, viewOnce: isOnce, viewedOnceBy: [] };
+          if (i === 0 && caption) payload.text = caption;
+          await sendMessage(payload);
+        } catch (_) {
+          failed++;
+        }
+      }
+      ppSending = false;
+      sendBtnEl.disabled = false;
+      cancelBtnEl.disabled = false;
+      capEl.disabled = false;
+      closePhotoPreview();
+      if (failed > 0) {
+        showToast(failed === items.length
+          ? "Could not process image (try JPG or PNG)"
+          : `Sent with ${failed} failed (try JPG or PNG)`);
+      }
+    });
+
     async function sendImageFiles(files) {
       const isOnce = viewOnceMode;
       viewOnceMode = false;
-      for (const file of Array.from(files).slice(0, 6)) {
-        if (!file.type.startsWith("image/")) continue;
-        try {
-          if (hasCloudinary() && file.size <= 25 * 1024 * 1024) {
-            showToast("Uploading photo...");
-            const url = await uploadToCloudinary(file);
-            await sendMessage({ image: url, viewOnce: isOnce, viewedOnceBy: [] });
-          } else {
-            const compressed = await compressImage(file);
-            await sendMessage({ image: compressed, viewOnce: isOnce, viewedOnceBy: [] });
-          }
-        } catch (_) {
-          showToast("Could not upload/process image");
-        }
+      const raw = Array.from(files || []);
+      const valid = raw.filter(isImageFile).slice(0, 6);
+      const skipped = raw.length - valid.length;
+      if (skipped > 0 && valid.length === 0) {
+        showToast("Unsupported image format (try JPG or PNG)");
+        return;
       }
+      if (skipped > 0 && raw.length <= 6) {
+        showToast(`Skipped ${skipped} unsupported file(s)`);
+      }
+      if (!valid.length) return;
+      ppQueue.forEach((item) => { try { URL.revokeObjectURL(item.url); } catch (_) {} });
+      ppQueue = valid.map((file) => ({ file, url: URL.createObjectURL(file) }));
+      ppIdx = 0;
+      ppOnce = isOnce;
+      $("ppCaptionIn").value = "";
+      renderPhotoPreview();
+      $("photoPreviewModal").classList.remove("hidden");
     }
     photoInput.addEventListener("change", async () => {
   const files = Array.from(photoInput.files || []);
@@ -7272,6 +8095,16 @@ Attendees: Operations, Support Lead, QA
           currentPin = enteredPin; lockMode = "unlock"; enteredPin = "";
           lockTitle.textContent = "Locked"; lockSubtitle.textContent = "Enter your 4-digit PIN";
           updatePinDots();
+          if (currentRoom) {
+            setDoc(doc(db, "rooms", currentRoom), { pin: currentPin }, { merge: true })
+              .then(() => {
+                if (localStorage.getItem("direct_auto_join") === "1") {
+                  localStorage.setItem("direct_auto_pin", currentPin);
+                }
+                showToast("Room PIN saved");
+              })
+              .catch(() => showToast("Locked locally (could not save PIN)"));
+          }
         } else if (enteredPin === currentPin) {
           $("fakeChatScreen").classList.add("hidden");
           lockScreen.classList.add("hidden"); enteredPin = ""; updatePinDots();
@@ -7306,6 +8139,15 @@ Attendees: Operations, Support Lead, QA
       );
     }
 
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunk = 0x4000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
     async function encryptText(plain) {
       try {
         const key = await deriveRoomKey();
@@ -7313,8 +8155,8 @@ Attendees: Operations, Support Lead, QA
         const iv = crypto.getRandomValues(new Uint8Array(12));
         const buf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(plain));
         return {
-          iv: btoa(String.fromCharCode(...iv)),
-          ct: btoa(String.fromCharCode(...new Uint8Array(buf)))
+          iv: bytesToBase64(iv),
+          ct: bytesToBase64(new Uint8Array(buf))
         };
       } catch (_) { return null; }
     }
@@ -8153,14 +8995,75 @@ Attendees: Operations, Support Lead, QA
     // CONNECT 4, CARDS, SCREEN SHARE, DRAG-DROP & PASTE
     // =========================================================
 
-    // ---- AUTO-REJOIN FOR iOS/ANDROID PWA COLD STARTS ----
-    if (localStorage.getItem("direct_auto_join") === "1" && nameInput.value && roomInput.value) {
-      const savedPin = localStorage.getItem("direct_auto_pin") || "";
-      if (savedPin) pinInput.value = savedPin;
-      setTimeout(() => {
-        if (!currentRoom) joinForm.requestSubmit();
-      }, 120);
-    }
+    // ---- GOOGLE AUTH + AUTO-REJOIN FOR iOS/ANDROID PWA ----
+    let autoJoinTried = false;
+    const googleSignInBtn = $("googleSignInBtn");
+    const authGate = $("authGate");
+    const authStatusText = $("authStatusText");
+    const authError = $("authError");
+    const authUserBar = $("authUserBar");
+    const authUserEmail = $("authUserEmail");
+    const authUserAvatar = $("authUserAvatar");
+
+    getRedirectResult(auth).catch((err) => {
+      if (err && err.code && err.code !== "auth/no-current-user") {
+        authError.textContent = err.message || "Google sign-in failed.";
+      }
+    });
+
+    googleSignInBtn.addEventListener("click", async () => {
+      authError.textContent = "";
+      googleSignInBtn.disabled = true;
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+          try { await signInWithRedirect(auth, googleProvider); return; }
+          catch (rErr) { authError.textContent = rErr?.message || "Could not start Google sign-in."; }
+        } else if (code === "auth/unauthorized-domain") {
+          authError.textContent = "This domain is not authorized in Firebase Authentication settings.";
+        } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
+          authError.textContent = err?.message || "Google sign-in failed.";
+        }
+      } finally {
+        googleSignInBtn.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      authUser = user || null;
+      if (user) {
+        authGate.classList.add("hidden");
+        authUserBar.classList.remove("hidden");
+        joinForm.classList.remove("hidden");
+        authUserEmail.textContent = user.email || user.displayName || "Signed in";
+        if (user.photoURL) {
+          authUserAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
+        } else {
+          authUserAvatar.textContent = (user.displayName || user.email || "U").charAt(0).toUpperCase();
+        }
+        if (!nameInput.value && user.displayName) {
+          nameInput.value = user.displayName.split(" ")[0].slice(0, 24);
+        }
+        if (!autoJoinTried && localStorage.getItem("direct_auto_join") === "1" && nameInput.value && roomInput.value) {
+          autoJoinTried = true;
+          const savedPin = localStorage.getItem("direct_auto_pin") || "";
+          if (savedPin) pinInput.value = savedPin;
+          setTimeout(() => {
+            if (!currentRoom && auth.currentUser) joinForm.requestSubmit();
+          }, 120);
+        }
+      } else {
+        autoJoinTried = false;
+        if (currentRoom) leaveApp();
+        authUserBar.classList.add("hidden");
+        joinForm.classList.add("hidden");
+        authGate.classList.remove("hidden");
+        authStatusText.classList.add("hidden");
+        googleSignInBtn.classList.remove("hidden");
+      }
+    });
 
     // ---- NATIVE PWA INSTALL PROMPT (Android / Desktop) ----
     let deferredInstallPrompt = null;
@@ -8246,7 +9149,7 @@ Attendees: Operations, Support Lead, QA
       const f = $("fileInput").files[0];
       $("fileInput").value = "";
       if (!f) return;
-      if (f.type.startsWith("image/")) await sendImageFiles([f]);
+      if (isImageFile(f)) await sendImageFiles([f]);
       else await sendGenericFile(f);
     });
 
@@ -8943,6 +9846,30 @@ Attendees: Operations, Support Lead, QA
       localStorage.setItem("direct_recent_rooms", JSON.stringify(list));
       renderRecentRooms();
     }
+    function removeRecentRoom(room) {
+      const list = getRecentRooms().filter((r) => r !== room);
+      localStorage.setItem("direct_recent_rooms", JSON.stringify(list));
+      renderRecentRooms();
+    }
+    function buildRecentChip(r, onSelect) {
+      const wrap = document.createElement("div");
+      wrap.className = "recent-chip-wrap";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "recent-chip"; b.textContent = r;
+      b.addEventListener("click", onSelect);
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "recent-chip-del";
+      del.textContent = "×";
+      del.title = `Remove ${r}`;
+      del.setAttribute("aria-label", `Remove ${r}`);
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        removeRecentRoom(r);
+      });
+      wrap.appendChild(b);
+      wrap.appendChild(del);
+      return wrap;
+    }
     function renderRecentRooms() {
       const list = getRecentRooms();
       const joinWrap = $("recentRoomsJoin");
@@ -8957,10 +9884,7 @@ Attendees: Operations, Support Lead, QA
       joinWrap.classList.remove("hidden");
       joinChips.innerHTML = "";
       list.forEach((r) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "recent-chip"; b.textContent = r;
-        b.addEventListener("click", () => { roomInput.value = r; nameInput.focus(); });
-        joinChips.appendChild(b);
+        joinChips.appendChild(buildRecentChip(r, () => { roomInput.value = r; nameInput.focus(); }));
       });
 
       const others = list.filter((r) => r !== currentRoom);
@@ -8968,16 +9892,13 @@ Attendees: Operations, Support Lead, QA
         drWrap.classList.remove("hidden");
         drChips.innerHTML = "";
         others.forEach((r) => {
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "recent-chip"; b.textContent = r;
-          b.addEventListener("click", () => {
+          drChips.appendChild(buildRecentChip(r, () => {
             closeDrawer();
             leaveApp();
             roomInput.value = r;
             pinInput.value = "";
             showToast(`Selected room: ${r}`);
-          });
-          drChips.appendChild(b);
+          }));
         });
       } else {
         drWrap.classList.add("hidden");
@@ -10410,44 +11331,107 @@ Attendees: Operations, Support Lead, QA
       return "⛈️";
     }
     let lastWeatherFetch = 0;
+    let lastWeatherSig = "";
+    function getActiveWeatherCities() {
+      if (roomData && Array.isArray(roomData.weatherCities)) return roomData.weatherCities;
+      return DEFAULT_CITIES;
+    }
     async function refreshWeather(force = false) {
-      if (!force && Date.now() - lastWeatherFetch < 600000) return;
+      const cities = getActiveWeatherCities();
+      const sig = cities.map((c) => `${c.name}:${Number(c.lat).toFixed(3)}:${Number(c.lon).toFixed(3)}`).join("|");
+      if (!force && sig === lastWeatherSig && Date.now() - lastWeatherFetch < 600000) return;
       lastWeatherFetch = Date.now();
-      const cities = roomData?.weatherCities?.length === 2 ? roomData.weatherCities : DEFAULT_CITIES;
-      if (document.activeElement !== $("wCity1In")) $("wCity1In").value = cities[0].name;
-      if (document.activeElement !== $("wCity2In")) $("wCity2In").value = cities[1].name;
+      lastWeatherSig = sig;
+      if (!cities.length) {
+        const emptyHtml = `<div class="weather-empty">No cities added yet. Search below to add one.</div>`;
+        $("drawerWeatherGrid").innerHTML = `<div class="weather-empty">No cities set. Add one in Together → Weather.</div>`;
+        $("hubWeatherGrid").innerHTML = emptyHtml;
+        return;
+      }
       try {
-        const cards = await Promise.all(cities.map(async (c) => {
+        const results = await Promise.all(cities.map(async (c, idx) => {
           const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&timezone=auto`);
           const data = await res.json();
           const temp = Math.round(data.current?.temperature_2m ?? 0);
           const ico = wmoIcon(data.current?.weather_code ?? 0);
           const tz = data.timezone || "Asia/Kolkata";
           const timeStr = new Date().toLocaleTimeString([], { timeZone: tz, hour: "2-digit", minute: "2-digit" });
-          return `<div class="weather-card"><div class="weather-city">${escapeHtml(c.name)}</div><div class="weather-temp">${ico} ${temp}°C</div><div class="weather-time">${timeStr}</div></div>`;
+          return { idx, name: c.name, temp, ico, timeStr };
         }));
-        const html = cards.join("");
-        $("drawerWeatherGrid").innerHTML = html;
-        $("hubWeatherGrid").innerHTML = html;
+        // Ignore stale fetch if cities changed while awaiting network
+        const curSig = getActiveWeatherCities().map((c) => `${c.name}:${Number(c.lat).toFixed(3)}:${Number(c.lon).toFixed(3)}`).join("|");
+        if (curSig !== sig) return;
+        $("drawerWeatherGrid").innerHTML = results.map((r) =>
+          `<div class="weather-card"><div class="weather-city">${escapeHtml(r.name)}</div><div class="weather-temp">${r.ico} ${r.temp}°C</div><div class="weather-time">${r.timeStr}</div></div>`
+        ).join("");
+        $("hubWeatherGrid").innerHTML = results.map((r) =>
+          `<div class="weather-card"><button type="button" class="weather-del-btn" data-widx="${r.idx}" title="Remove ${escapeHtml(r.name)}" aria-label="Remove city">×</button><div class="weather-city">${escapeHtml(r.name)}</div><div class="weather-temp">${r.ico} ${r.temp}°C</div><div class="weather-time">${r.timeStr}</div></div>`
+        ).join("");
       } catch (_) {}
     }
-    async function geocodeCity(name) {
-      const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`);
-      const data = await res.json();
-      const r = data.results?.[0];
-      if (!r) return null;
-      return { name: r.name, lat: r.latitude, lon: r.longitude };
-    }
-    $("wSaveBtn").addEventListener("click", async () => {
-      const n1 = $("wCity1In").value.trim(), n2 = $("wCity2In").value.trim();
-      if (!n1 || !n2 || !currentRoom) return;
-      showToast("Looking up cities...");
-      const [c1, c2] = await Promise.all([geocodeCity(n1), geocodeCity(n2)]);
-      if (!c1 || !c2) return showToast("Could not find one of those cities");
-      await setDoc(doc(db, "rooms", currentRoom), { weatherCities: [c1, c2] }, { merge: true }).catch(() => {});
-      roomData.weatherCities = [c1, c2];
+
+    async function saveWeatherCities(nextCities) {
+      if (!currentRoom) return;
+      roomData = roomData || {};
+      roomData.weatherCities = nextCities;
+      await setDoc(doc(db, "rooms", currentRoom), { weatherCities: nextCities }, { merge: true }).catch(() => {
+        showToast("Could not save cities");
+      });
       await refreshWeather(true);
-      showToast("Cities updated!");
+    }
+
+    $("hubWeatherGrid").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".weather-del-btn");
+      if (!btn) return;
+      const idx = Number(btn.dataset.widx);
+      const cur = [...getActiveWeatherCities()];
+      if (idx < 0 || idx >= cur.length) return;
+      const [removed] = cur.splice(idx, 1);
+      await saveWeatherCities(cur);
+      showToast(`Removed ${removed.name}`);
+    });
+
+    async function searchWeatherCities() {
+      const q = $("wSearchIn").value.trim();
+      const box = $("wSearchResults");
+      if (!q) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      box.classList.remove("hidden");
+      box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:6px;">Searching...</div>`;
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
+        const data = await res.json();
+        const hits = data.results || [];
+        if (!hits.length) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:6px;">No matching cities found.</div>`;
+          return;
+        }
+        box.innerHTML = "";
+        hits.forEach((r) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "weather-res-item";
+          const sub = [r.admin1, r.country].filter(Boolean).join(", ");
+          item.innerHTML = `<span>${escapeHtml(r.name)}</span><small>${escapeHtml(sub)}</small>`;
+          item.addEventListener("click", async () => {
+            const cur = [...getActiveWeatherCities()];
+            const dup = cur.some((c) => Math.abs(c.lat - r.latitude) < 0.02 && Math.abs(c.lon - r.longitude) < 0.02);
+            if (dup) { showToast(`${r.name} is already added`); return; }
+            cur.push({ name: r.name, lat: r.latitude, lon: r.longitude });
+            $("wSearchIn").value = "";
+            box.classList.add("hidden");
+            box.innerHTML = "";
+            await saveWeatherCities(cur);
+            showToast(`Added ${r.name}`);
+          });
+          box.appendChild(item);
+        });
+      } catch (_) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--danger);padding:6px;">Could not search cities.</div>`;
+      }
+    }
+    $("wSearchBtn").addEventListener("click", searchWeatherCities);
+    $("wSearchIn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); searchWeatherCities(); }
     });
 
     // ---- 10. DIRECT P2P FILE TRANSFER (WebRTC RTCDataChannel) ----
@@ -10838,7 +11822,7 @@ Attendees: Operations, Support Lead, QA
       renderHabits();
       renderExpenses(rd.expenses || []);
       renderCustomStickers(rd.stickers || []);
-      if (rd.weatherCities?.length === 2) refreshWeather();
+      if (Array.isArray(rd.weatherCities)) refreshWeather();
     }
     renderDailyQ();
     renderSwipe();

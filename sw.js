@@ -1,6 +1,6 @@
 // Direct Service Worker — offline app shell + mobile notifications
 
-const CACHE_NAME = "direct-shell-v12";
+const CACHE_NAME = "direct-shell-v13";
 const SHELL_ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
