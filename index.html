@@ -5993,33 +5993,10 @@
         <p class="sub">Private correspondence</p>
       </div>
 
-      <div id="authGate" class="auth-gate">
-        <div id="authStatusText" class="auth-status-text">Checking session...</div>
-        <button type="button" class="btn-google hidden" id="googleSignInBtn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.18v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
-          <span>Continue with Google</span>
-        </button>
-        <div class="error-msg" id="authError"></div>
-        <div class="auth-foot">Restricted to 2 verified accounts</div>
-      </div>
-
-      <div id="authUserBar" class="auth-user-bar hidden">
-        <div class="auth-user-meta">
-          <div class="auth-user-avatar" id="authUserAvatar">G</div>
-          <div class="auth-user-email" id="authUserEmail"></div>
-        </div>
-        <div class="auth-user-actions">
-          <button type="button" class="auth-signout-link" id="toggleNameBtn">Name</button>
-          <button type="button" class="auth-signout-link" id="authSignOutBtn">Sign out</button>
-        </div>
-      </div>
-
-      <div class="join-divider" aria-hidden="true"><span>ROOM ACCESS</span></div>
-
       <form id="joinForm">
-        <div class="field hidden" id="nameFieldWrap">
+        <div class="field" id="nameFieldWrap">
           <label for="nameInput">Display name</label>
-          <input id="nameInput" type="text" placeholder="Your name" maxlength="24" autocomplete="off" />
+          <input id="nameInput" type="text" placeholder="Your name" maxlength="24" required autocomplete="off" />
         </div>
         <div class="field">
           <label for="roomInput">Room ID</label>
@@ -6028,7 +6005,7 @@
         <div class="field">
           <div class="field-label-row">
             <label for="pinBox0">4-digit PIN</label>
-            <span class="field-hint">Required</span>
+            <span class="field-hint">Optional</span>
           </div>
           <input id="pinInput" type="hidden" value="" />
           <div class="pin-boxes" id="pinBoxes" aria-label="4-digit PIN">
@@ -6038,7 +6015,10 @@
             <div class="pin-box-wrap"><input id="pinBox3" class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 4" /><span class="pin-box-dot"></span></div>
           </div>
         </div>
-        <input type="checkbox" id="staySignedIn" checked class="hidden" />
+        <label class="stay-signed-row">
+          <input type="checkbox" id="staySignedIn" checked />
+          <span>Stay signed in on this device</span>
+        </label>
         <button type="submit" class="btn-primary" id="joinBtn">Enter Room</button>
         <div class="error-msg" id="joinError"></div>
         <div id="recentRoomsJoin" class="recent-rooms-wrap hidden">
@@ -6554,8 +6534,7 @@
           <button class="btn-secondary" id="exportJsonBtn">Backup Room (.json)</button>
           <button class="btn-secondary" id="importJsonBtn">Restore Backup (.json)</button>
           <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
-          <button class="btn-secondary" id="switchRoomBtn">Switch Room</button>
-          <button class="btn-secondary" id="googleSignOutBtn">Sign out of Google</button>
+          <button class="btn-secondary" id="switchRoomBtn">Switch Room / Leave</button>
           <button class="btn-danger" id="clearChatBtn">Clear All Messages</button>
         </div>
       </div>
@@ -7385,10 +7364,6 @@ Attendees: Operations, Support Lead, QA
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
-      getRedirectResult, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getMessaging, getToken, onMessage, isSupported as isMessagingSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
     import {
       getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
@@ -7411,10 +7386,6 @@ Attendees: Operations, Support Lead, QA
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
-    googleProvider.setCustomParameters({ prompt: "select_account" });
-    let authUser = null;
     let db;
     try {
       db = initializeFirestore(app, {
@@ -8299,7 +8270,7 @@ Attendees: Operations, Support Lead, QA
     function showSyncError(err) {
       console.error(err);
       syncError.textContent = err?.code === "permission-denied"
-        ? `Access denied${authUser?.email ? " for " + authUser.email : ""}. Check approved emails in Firestore Rules.`
+        ? "Database permission denied. Check Firestore Rules in Firebase Console."
         : "Connection issue: " + (err?.message || "Unable to reach Firebase.");
       syncError.classList.remove("hidden");
     }
@@ -8353,21 +8324,11 @@ Attendees: Operations, Support Lead, QA
       e.preventDefault();
       unlockAudio();
       joinError.textContent = "";
-      if (!auth.currentUser) {
-        joinError.textContent = "Continue with Google first to enter.";
-        googleSignInBtn?.focus();
-        return;
-      }
-      const name = (nameInput.value.trim() || auth.currentUser.displayName?.split(" ")[0] || auth.currentUser.email?.split("@")[0] || "").slice(0, 24);
+      const name = nameInput.value.trim().slice(0, 24);
       const room = sanitizeRoomId(roomInput.value);
       const pin = pinInput.value.trim();
 
-      if (!room) return (joinError.textContent = "Enter a Room ID.");
-      if (!name) {
-        $("nameFieldWrap")?.classList.remove("hidden");
-        nameInput.focus();
-        return (joinError.textContent = "Enter your display name.");
-      }
+      if (!name || !room) return (joinError.textContent = "Enter both your name and a Room ID.");
       if (pin && !/^\d{4}$/.test(pin)) return (joinError.textContent = "PIN must be 4 digits.");
 
       joinBtn.disabled = true; joinBtn.textContent = "Connecting...";
@@ -8405,7 +8366,7 @@ Attendees: Operations, Support Lead, QA
         enterApp();
       } catch (err) {
         joinError.textContent = err?.code === "permission-denied"
-          ? `Access denied for ${auth.currentUser?.email || "this account"}. Only approved emails in Firestore Rules can enter.`
+          ? "Firestore permission denied. Update Firestore Rules in Firebase Console."
           : (err?.message || "Could not connect.");
       } finally {
         joinBtn.disabled = false; joinBtn.textContent = "Enter Room";
@@ -8492,21 +8453,22 @@ Attendees: Operations, Support Lead, QA
       leaveApp();
     });
 
-    async function handleGoogleSignOut() {
-      localStorage.removeItem("direct_auto_join");
-      localStorage.removeItem("direct_auto_pin");
-      if (currentRoom) leaveApp();
-      try { await signOut(auth); } catch (_) {}
-      joinError.textContent = "";
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem("direct_device_id");
+        if (!id) {
+          id = (crypto?.randomUUID ? crypto.randomUUID() : `dev_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
+          localStorage.setItem("direct_device_id", id);
+        }
+        return id;
+      } catch (_) { return ""; }
     }
-    $("googleSignOutBtn").addEventListener("click", handleGoogleSignOut);
-    $("authSignOutBtn").addEventListener("click", handleGoogleSignOut);
 
     async function updatePresence(online) {
       if (!currentRoom || !currentUser) return;
       try {
         await setDoc(doc(db, "rooms", currentRoom), {
-          presence: { [currentUser]: { online, lastSeen: Date.now(), mood: myMood || "", uid: auth.currentUser?.uid || "" } }
+          presence: { [currentUser]: { online, lastSeen: Date.now(), mood: myMood || "", uid: getDeviceId() } }
         }, { merge: true });
       } catch (_) {}
     }
@@ -8532,7 +8494,7 @@ Attendees: Operations, Support Lead, QA
 
         // Presence + header partner label & weather snippet
         const presence = roomData.presence || {};
-        const myUid = auth.currentUser?.uid || "";
+        const myUid = getDeviceId();
         const meLower = (currentUser || "").toLowerCase();
         const others = Object.entries(presence).filter(([u, p]) => {
           if (u === currentUser || u.toLowerCase() === meLower) return false;
@@ -10916,43 +10878,7 @@ Attendees: Operations, Support Lead, QA
     // CONNECT 4, CARDS, SCREEN SHARE, DRAG-DROP & PASTE
     // =========================================================
 
-    // ---- GOOGLE AUTH + AUTO-REJOIN FOR iOS/ANDROID PWA ----
-    let autoJoinTried = false;
-    const googleSignInBtn = $("googleSignInBtn");
-    const authGate = $("authGate");
-    const authStatusText = $("authStatusText");
-    const authError = $("authError");
-    const authUserBar = $("authUserBar");
-    const authUserEmail = $("authUserEmail");
-    const authUserAvatar = $("authUserAvatar");
-
-    getRedirectResult(auth).catch((err) => {
-      if (err && err.code && err.code !== "auth/no-current-user") {
-        authError.textContent = err.message || "Google sign-in failed.";
-      }
-    });
-
-    googleSignInBtn.addEventListener("click", async () => {
-      authError.textContent = "";
-      googleSignInBtn.disabled = true;
-      try {
-        await signInWithPopup(auth, googleProvider);
-      } catch (err) {
-        const code = err?.code || "";
-        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-          try { await signInWithRedirect(auth, googleProvider); return; }
-          catch (rErr) { authError.textContent = rErr?.message || "Could not start Google sign-in."; }
-        } else if (code === "auth/unauthorized-domain") {
-          authError.textContent = "This domain is not authorized in Firebase Authentication settings.";
-        } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
-          authError.textContent = err?.message || "Google sign-in failed.";
-        }
-      } finally {
-        googleSignInBtn.disabled = false;
-      }
-    });
-
-    // ---- 4-BOX PIN INPUT SYNC ----
+    // ---- 4-BOX PIN INPUT SYNC + AUTO-REJOIN ----
     const pinBoxes = [0, 1, 2, 3].map((i) => $(`pinBox${i}`)).filter(Boolean);
     function syncPinBoxesFromHidden() {
       const val = (pinInput.value || "").replace(/\D/g, "").slice(0, 4);
@@ -10995,49 +10921,13 @@ Attendees: Operations, Support Lead, QA
     });
     syncPinBoxesFromHidden();
 
-    $("toggleNameBtn")?.addEventListener("click", () => {
-      $("nameFieldWrap")?.classList.toggle("hidden");
-      if (!$("nameFieldWrap")?.classList.contains("hidden")) nameInput.focus();
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      authUser = user || null;
-      if (user) {
-        authError.textContent = "";
-        joinError.textContent = "";
-        authGate.classList.add("hidden");
-        authUserBar.classList.remove("hidden");
-        joinForm.classList.remove("hidden");
-        authUserEmail.textContent = user.email || user.displayName || "Signed in";
-        if (user.photoURL) {
-          authUserAvatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
-        } else {
-          authUserAvatar.textContent = (user.displayName || user.email || "U").charAt(0).toUpperCase();
-        }
-        if (!nameInput.value && user.displayName) {
-          nameInput.value = user.displayName.split(" ")[0].slice(0, 24);
-        }
-        if (!nameInput.value && user.email) {
-          nameInput.value = user.email.split("@")[0].slice(0, 24);
-        }
-        if (!autoJoinTried && localStorage.getItem("direct_auto_join") === "1" && nameInput.value && roomInput.value) {
-          autoJoinTried = true;
-          const savedPin = localStorage.getItem("direct_auto_pin") || "";
-          if (savedPin) { pinInput.value = savedPin; syncPinBoxesFromHidden(); }
-          setTimeout(() => {
-            if (!currentRoom && auth.currentUser) joinForm.requestSubmit();
-          }, 120);
-        }
-      } else {
-        autoJoinTried = false;
-        if (currentRoom) leaveApp();
-        authUserBar.classList.add("hidden");
-        authGate.classList.remove("hidden");
-        authStatusText.classList.add("hidden");
-        googleSignInBtn.classList.remove("hidden");
-        joinForm.classList.remove("hidden");
-      }
-    });
+    if (localStorage.getItem("direct_auto_join") === "1" && nameInput.value && roomInput.value) {
+      const savedPin = localStorage.getItem("direct_auto_pin") || "";
+      if (savedPin) { pinInput.value = savedPin; syncPinBoxesFromHidden(); }
+      setTimeout(() => {
+        if (!currentRoom) joinForm.requestSubmit();
+      }, 120);
+    }
 
     // ---- NATIVE PWA INSTALL PROMPT (Android / Desktop) ----
     let deferredInstallPrompt = null;
